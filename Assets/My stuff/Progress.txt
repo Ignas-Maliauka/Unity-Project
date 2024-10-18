@@ -1,0 +1,89 @@
+/ To-do /
+|* Fix movement| (kaip ir pataisyta, gal dar galima butu pakeisti air control ar drag/ sukurti savo gravity)
+|* Padaryti kad inventoriuje galima right-clickinti ir atsidarys lentele| (Galima skirtingai paspausti, leftclick use, rightclick drop)
+|* Sukurti Veikianti itemu tipa ( sukurti tools, kur kai usini, equipina)| padariau consumable
+|* Pradeti kurti level design| ( inportintas probuilder package, kurti levelius toliau bus paprasta, yra pradzia)
+|* Issiaiskinti ka as isvis darau| ( impossible)
+|* Padaryti gameover screen, kai baigiasi gyvybes| (Labai paprastas gameover screen, leidzia restartinti, reik praplesti kai turesiu daugiau UI)
+|* Pause menu| (Pause menu viska sustabdo, gal reiketu panaikinti jei planuoju multiplayer daryt)
+|* Actual menu| (Sukurtas paprastas scene su 2 migtukais, ateityje reiks prideti settings ir extras)
+|* Sukurtas Player stat langas kur matosi ka player turi uzsidejes, gali grazinti i inventoriu arba dropinti| (Kazkada reiks padaryti mini lentele, kuri atsidaro kai zaidejas nori daugiau optionu, bet tai labai velai nebent)
+|* Sukurti structure placement mode| (Pirmas dalykas, kuris normaliai veikia)
+|* Gal sukurti priesa ir ginklus for testing| (The box is moving and can be destroyed, fix physics)
+|* Reikia sukurti plane ir terrain, new skybox| (Pasirinkau random assets, veliau reiks pakeisti gal net midgame, dont know how, bet global light galima rotatint,simuliuojant laika)
+|* Pasinaudoti Unity asset store| (Atsisiunciau kelis assetus, looks pretty)
+|* Dar pagerinti movement, kad player neuzsistuckintu ant sienu, laiptai veiktu, gravitacija geriau veiktu|(padidintas drag ir acc, bet charakteris visad krenta 10 greiciu kai neliecia zemes, pasirodo tai sutaise dauguma problemu)
+|* Sukurti veikianti crafting menu zaidejui|
+|* Fix UI code opening|
+* Issiaiskinti ta keista camera bug, gali prirekti rewritinti visa camera controller kad tai atrasi
+* Need to add lighting, sounds, particle effects
+* Pradeti daryti gameplay, reikia kokiu strukturu ir kazkokio budo zaidejui gauti itemu
+* Prideti multiplayer
+* Setting menu
+* Debug langas??
+
+* Fix animation of swinging, its decent but will need to be fixed one day
+* Refacture code for gods sake (never)
+* Pabandyti subuildinti
+
+
+/ Things of note /
+* Pakeiciau canvas size i not constant, del to migtukai neveike, reikia gameobject button component perkelti i apacia del kazkokio buggo
+* Friction veikia keistai, charakteri veikia jo collider friction, zemes friction ir player drag.
+
+/ Idea /
+Principas - zaidimas, kuris tures lootinimo gameplay and base defense, kaip 7dtd bet veikianti
+Gal reiketu prideti multiplayer combat
+Gal tiesiog daryti savo shadow land idea?
+Reiketu paprasyti Serpetausko pagalbos, gal jis pades
+Reik nepamirsti kad ispradziu reikia daryti mvp, o poto buti perfectionistu
+
+
+
+1 - plaktukas/flamethrover
+2 - scythe/aoe effect left / black flame
+3 - pickaxe boomerang
+
+
+
+
+To do tomorrow:
+- Rewrite item pickup stuff, use raycasting + add chest functionality || DId half uhhhhhhhhhhhhhhhhhhhhhhhhh
+- is it time to refacture code ?!?!??
+
+Item id list:
+0 - empty
+1 - health pot
+2 - gun
+3 - placable wall
+4 - hammer
+5 - wood
+6 - stone
+
+Decided to do a building log:
+Started around 2024-08-XX(start of month).
+Decided to log at 2024-09-26.
+
+2024:
+09-26:
+Sutvarkytas storage funkcionalumas. Anksciau storage buvo universal, dabar kiekvienas gameobject turi savo inventoriu
+09-27:
+Sukurtas Crafting UI, Pertvarkyta, kad UI manager valdytu UI, patvarkytos kelios vietos kode
+10-02:
+Sekiau tutorial del pseudorandom generated terrain, padariau iki colors
+10-03:
+Panaikinau nereikalinga scripta, sudejau scriptus i skirtingus folderius, daugiau darbo i procedural generation
+10-04:
+Visa ryta vel dirbau, padariau iki ep 11.
+10-05:
+Daugiau dirbau su procedural generation
+10-07:
+Pabaigtas terrain generation tiek, kiek tutorial yra, very hapi.
+10-08:
+Mazi pakeitimai, bandziau rewritinti camera controls, kad butu maziau buggy, kazkiek padejo bet turbut ateityje reiks naudoti kazkoki interpolation.
+10-09:
+Pagaliau paflexinau laurynui savo terrain, jo zodziai "Naudojai noise map?", jautesi gerai kai viskas pastatyta ant to noise map. Also pats pridejau fixed map size, nebuvo labai sunku, tik confusing
+10-11:
+Galvojau pradeti biome creation, have no idea what i am doing with this
+10-17:
+added gravity, added a debuging console, currently only for numbers, adding settings menu, also my project is 3GB while an old project is 300MB, this is getting chonkier 

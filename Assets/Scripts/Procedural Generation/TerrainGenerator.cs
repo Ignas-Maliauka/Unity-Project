@@ -1,0 +1,128 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class TerrainGenerator : MonoBehaviour
+{
+    const float viewerMoveThresholdChunkUpdate = 25f;
+    const float sqrViewerMoveThresholdChunkUpdate = viewerMoveThresholdChunkUpdate * viewerMoveThresholdChunkUpdate;
+
+    public int colliderLODIndex;
+    Vector2 viewerPostitionOld;
+
+    public MeshSettings meshSettings;
+    public HeightMapSettings heightMapSettings;
+    public TextureData textureSettings;
+
+    private int fixedSizeTerrain;
+    public lodInfo[] detailLevels;
+    
+    public Transform viewer;
+    public Material mapMaterial;
+
+    Vector2 viewerPosition;
+    float meshWorldSize;
+    int chunksVisibleInViewDistance;
+
+    Dictionary<Vector2, TerrainChunk> terrainChunkDictionary = new Dictionary<Vector2, TerrainChunk>();
+
+    List<TerrainChunk> visibleTerrainChunks = new List<TerrainChunk>();
+    //[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    //static void init()
+    //{
+    //    visibleTerrainChunks = new List<TerrainChunk>();
+    //}
+    private void Start()
+    {
+        fixedSizeTerrain = meshSettings.fixedNumberOfChunksSquared / 2;
+        textureSettings.ApplyToMaterial(mapMaterial);
+        textureSettings.updateMeshHeights(mapMaterial, heightMapSettings.minHeight, heightMapSettings.maxHeight);
+
+
+        float maxViewDistance = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
+        meshWorldSize = meshSettings.meshWorldSize;
+        chunksVisibleInViewDistance = Mathf.RoundToInt(maxViewDistance / meshWorldSize);
+        updateVisibleChunks();
+    }
+
+    private void Update()
+    {
+        viewerPosition = new Vector2(viewer.position.x, viewer.position.z);
+
+        if (viewerPosition != viewerPostitionOld)
+        {
+            foreach(TerrainChunk chunk in visibleTerrainChunks)
+            {
+                chunk.updateCollisionMesh();
+            }
+        }
+        if ((viewerPostitionOld - viewerPosition).sqrMagnitude > sqrViewerMoveThresholdChunkUpdate){
+            viewerPostitionOld = viewerPosition;
+            updateVisibleChunks();
+        }
+    }
+    void updateVisibleChunks()
+    {
+        HashSet<Vector2> alreadyUpdatedChunkCoords = new HashSet<Vector2>();
+        for (int i = visibleTerrainChunks.Count - 1; i >= 0; i--)
+        {
+            alreadyUpdatedChunkCoords.Add(visibleTerrainChunks[i].coord);
+            visibleTerrainChunks[i].UpdateTerrainChunk();
+        }
+
+
+        int currentChunkCoorX = Mathf.RoundToInt(viewerPosition.x / meshWorldSize);
+        int currentChunkCoorY = Mathf.RoundToInt(viewerPosition.y / meshWorldSize);
+
+        for (int yOffset = - chunksVisibleInViewDistance; yOffset <= chunksVisibleInViewDistance; yOffset++)
+        {
+            for (int xOffset = -chunksVisibleInViewDistance; xOffset <= chunksVisibleInViewDistance; xOffset++)
+            {
+                Vector2 viewedChunkCoord = new Vector2(currentChunkCoorX + xOffset, currentChunkCoorY + yOffset);
+                if (!alreadyUpdatedChunkCoords.Contains(viewedChunkCoord))
+                {
+                    
+                    if (terrainChunkDictionary.ContainsKey(viewedChunkCoord))
+                    {
+                        terrainChunkDictionary[viewedChunkCoord].UpdateTerrainChunk();
+                    }
+                    else if (viewedChunkCoord.x <= fixedSizeTerrain && viewedChunkCoord.y <= fixedSizeTerrain && viewedChunkCoord.x >= -fixedSizeTerrain && viewedChunkCoord.y >= -fixedSizeTerrain)
+                    {
+                        TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord,heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial);
+                        terrainChunkDictionary.Add(viewedChunkCoord, newChunk);
+                        newChunk.onVisibilityChanged += onVisibilityChanged;
+                        newChunk.Load();
+                        
+                    }
+                }
+            }
+        }
+    }
+    void onVisibilityChanged(TerrainChunk chunk, bool visible)
+    {
+        if (visible)
+        {
+            visibleTerrainChunks.Add(chunk);
+        }
+        else
+        {
+            visibleTerrainChunks.Remove(chunk);
+        }
+    }
+
+}
+[System.Serializable]
+public struct lodInfo
+{
+    [Range(0,MeshSettings.numberOfSupportedLOD - 1)]
+    public int lod;
+    public float visibleDistanceThreshold;
+
+    public float sqrVisibleDstThreshold
+    {
+        get
+        {
+            return visibleDistanceThreshold * visibleDistanceThreshold;
+        }
+    }
+}
