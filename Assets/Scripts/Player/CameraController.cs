@@ -22,7 +22,7 @@ public class CameraController : MonoBehaviour
 
     void LateUpdate()//some issues exist, fixedUpdate might fix that, keep an eye for this
     {
-        transform.position = playerBody.transform.position;
+        transform.position = new Vector3(playerBody.transform.position.x, playerBody.transform.position.y + 0.5f, playerBody.transform.position.z);
         if(inventory.activeInHierarchy == false)
         {
             

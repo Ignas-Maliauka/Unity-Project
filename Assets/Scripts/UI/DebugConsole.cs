@@ -12,6 +12,9 @@ public class DebugConsole : MonoBehaviour
     private TextMeshProUGUI verticalVelocityText;
     
     private TextMeshProUGUI fpsCounter;
+
+    public TMP_InputField commandLine;
+    
     private void Awake()
     {
         if(instance != null)
@@ -44,5 +47,10 @@ public class DebugConsole : MonoBehaviour
 
         horizontalVelocityText.text = horizontalVelocity.ToString();
         fpsCounter.text = (1.0f / Time.deltaTime).ToString();
+    }
+    public void CommandGot()
+    {
+        string command = commandLine.text;
+        Debug.Log(command);
     }
 }
