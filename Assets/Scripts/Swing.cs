@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Swing : MonoBehaviour
 {
+    private GameObject mainCamera;
     public LayerMask layerMasksForHit;
     public int damage;
     public float cooldown;
@@ -18,14 +19,15 @@ public class Swing : MonoBehaviour
         player = GameObject.Find("Player");
         Invoke(nameof(resetCooldown), cooldown);
         animator = GetComponent<Animator>();
+        mainCamera = GameObject.Find("Main Camera");
     }
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Mouse0) && attackReady && Cursor.lockState == CursorLockMode.Locked)
         {
             animator.SetTrigger("SwingTrigg");
-            ray.origin = player.GetComponentInChildren<CameraController>().transform.position;
-            ray.direction = player.GetComponentInChildren<CameraController>().transform.forward;
+            ray.origin = mainCamera.transform.position;
+            ray.direction = mainCamera.transform.forward;
             if (Physics.Raycast(ray, out rayHit, 2, layerMasksForHit))
             {
                 rayHit.transform.GetComponent<DestructableStructure>().takeDamage(damage);

@@ -23,7 +23,7 @@ public class UIManager : MonoBehaviour
     public GameObject storage;
     
 
-
+    //rare calls
     public void gameOverCall()
     {
         GameOverPanel.gameObject.SetActive(true);
@@ -36,55 +36,43 @@ public class UIManager : MonoBehaviour
     {
         SceneManager.LoadScene("Main Game");
     }
-    private void Update()
-    {
-        //pause game
-        //allows jumping while paused??
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            escapeMenu();
-        }
-        if (player.GetComponent<PlayerStats>().health <= 0)
-        {
-            gameOverCall();
-        }
-    }
+
     public void switchMainMenu()
     {
         SceneManager.LoadScene("Main Menu");
         Time.timeScale = 1;
     }
-
-    public void inventoryPanel(bool status)
+    // ui object definitions
+    public void InventoryPanel(bool status)
     {
         inventory.gameObject.SetActive(status);
     }
-    public void characterPanel(bool status)
+    public void CharacterPanel(bool status)
     {
         character.gameObject.SetActive(status);
     }
-    public void contextPanel(bool status)
+    public void ContextPanel(bool status)
     {
         context.gameObject.SetActive(status);
     }
-    public void craftingPanel(bool status)
+    public void CraftingPanel(bool status)
     {
         crafting.gameObject.SetActive(status);
     }
-    public void storagePanel(bool status)
+    public void StoragePanel(bool status)
     {
         storage.gameObject.SetActive(status);
     }
-    public void allUiOff()
+    public void AllUIOff()
     {
-        inventory.gameObject.SetActive(false);
-        character.gameObject.SetActive(false);
-        context.gameObject.SetActive(false);
-        crafting.gameObject.SetActive(false);
-        storage.gameObject.SetActive(false);
-
+        InventoryPanel(false);
+        CharacterPanel(false);
+        ContextPanel(false);
+        CraftingPanel(false);
+        StoragePanel(false);
+        CursorLock();
     }
-    public void toggleDebugConsole()
+    public void ToggleDebugConsole()
     {
         if (console.activeSelf)
         {
@@ -95,7 +83,11 @@ public class UIManager : MonoBehaviour
             console.SetActive(true);
         }
     }
-    public void toggleOptions()
+    public void DebugConsole(bool status)
+    {
+        console.gameObject.SetActive(status);
+    }
+    public void ToggleOptions()
     {
         if (options.activeSelf)
         {
@@ -106,7 +98,11 @@ public class UIManager : MonoBehaviour
             options.SetActive(true);
         }
     }
-    public void toggleHud()
+    public void Options(bool status)
+    {
+        options.gameObject.SetActive(status);
+    }
+    public void ToggleHud()
     {
         if (mainHud.activeSelf)
         {
@@ -117,20 +113,81 @@ public class UIManager : MonoBehaviour
             mainHud.SetActive(true);
         }
     }
+    public void Hud(bool status)
+    {
+        mainHud.gameObject.SetActive(status);
+    }
+
+    // actual ui calls
+    //!!!
     public void escapeMenu()
     {
         if (PausePanel.IsActive())
         {
             PausePanel.gameObject.SetActive(false);
             //Time.timeScale = 1;
-            Cursor.lockState = CursorLockMode.Locked;
+            CursorLock();
         }
         else
         {
             PausePanel.gameObject.SetActive(true);
             //Time.timeScale = 0;
-            Cursor.lockState = CursorLockMode.None;
+            CursorUnlock();
         }
     }
+    public void InventoryOpen()
+    {
+        if (inventory.activeSelf)
+        {
+            AllUIOff();
+        }
+        else
+        {
+            InventoryPanel(true);
+            CharacterPanel(true);
 
+            StoragePanel(false);
+            ContextPanel(false);
+            CraftingPanel(false);
+            CursorUnlock();
+        }
+        
+    }
+    public void openContainer()
+    {
+        if (storage.activeSelf)
+        {
+            AllUIOff();
+        }
+        else
+        {
+            AllUIOff();
+            CursorUnlock();
+            StoragePanel(true);
+            InventoryPanel(true);
+
+        }
+    }
+    public void CraftingOpen()
+    {
+        if (crafting.activeSelf)
+        {
+            AllUIOff();
+        }
+        else
+        {
+            AllUIOff();
+            CursorUnlock();
+            CraftingPanel(true);
+            InventoryPanel(true);
+        }
+    }
+    private void CursorLock()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+    private void CursorUnlock()
+    {
+        Cursor.lockState = CursorLockMode.None;
+    }
 }

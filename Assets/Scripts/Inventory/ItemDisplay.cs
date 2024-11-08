@@ -56,9 +56,10 @@ public class ItemDisplay : MonoBehaviour
             if (buildingModel != null)
             {
                 Instantiate(buildingModel);
-                player.GetComponent<PlayerController>().placementLock();
+                player.GetComponent<PlayerInput>().placementLock();
                 //clear after going into placement mode, if canceled, create another item
                 clear();
+                
             }
 
         }

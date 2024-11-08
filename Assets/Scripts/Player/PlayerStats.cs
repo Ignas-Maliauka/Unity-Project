@@ -5,7 +5,9 @@ using UnityEngine.UI;
 public class PlayerStats : MonoBehaviour
 {
     public InventoryManager inventoryManager;
+    public UIManager uiManager;
     public GameObject equipmentTab;
+    private GameObject mainCamera;
     private List<Items> idList;
     public Slider healthSlider;
     public Slider staminaSlider;
@@ -27,6 +29,7 @@ public class PlayerStats : MonoBehaviour
     public float stamina;
     private void Start()
     {
+        mainCamera = GameObject.Find("Main Camera");
         idList = inventoryManager.itemList;
     }
     private void Update()
@@ -37,6 +40,10 @@ public class PlayerStats : MonoBehaviour
 
         staminaSlider.value = stamina;
         healthSlider.value = health;
+        if (health <= 0)
+        {
+            uiManager.gameOverCall();
+        }
     }
 
 
@@ -46,7 +53,7 @@ public class PlayerStats : MonoBehaviour
         {
             rightHand = id;
             rightHandSlot.GetComponent<ItemDisplay>().reinstantiate(idList[id]);
-            viewModel = Instantiate(gunModel, gameObject.transform.GetChild(0));
+            viewModel = Instantiate(gunModel, mainCamera.transform);
             return true;//everything ok!
 
         }

@@ -14,7 +14,7 @@ public class DebugConsole : MonoBehaviour
     private TextMeshProUGUI fpsCounter;
 
     public TMP_InputField commandLine;
-    
+    public TextMeshProUGUI commandLogs;
     private void Awake()
     {
         if(instance != null)
@@ -51,6 +51,14 @@ public class DebugConsole : MonoBehaviour
     public void CommandGot()
     {
         string command = commandLine.text;
-        Debug.Log(command);
+        switch (command)
+        {
+            case "kill":
+                Debug.Log("Death");
+                break;
+            default:
+                break;
+        }
+        commandLogs.text = command + "\n" + commandLogs.text;
     }
 }

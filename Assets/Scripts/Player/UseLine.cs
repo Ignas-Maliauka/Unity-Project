@@ -13,28 +13,26 @@ public class UseLine : MonoBehaviour
     public int itemId;
     public InventoryManager inventoryManager;
     public GameObject containerInventory;
+    public UIManager UImanager;
     bool somethingIS = false;
 
-
-    void Update()
+    public void Interacted()
     {
-        if (Input.GetKey(KeyCode.E) && somethingIS == true)// gal imanoma perkelti i onTriggerStay for perfomance??
+        if(somethingIS == true)
         {
-            // ContainerOpen();
-            // do if createItem returns, then delete
-            
             if (inventoryManager.createItem(itemId) == true)
             {
                 Destroy(item);
                 somethingIS = false;
             }
         }
-        if (Input.GetKeyDown(KeyCode.E)){
+        else
+        {
             bool isChest = Physics.Raycast(transform.parent.position, transform.parent.forward, out RaycastHit rayHit, 2f, chestLayerMask);
             //Debug.DrawRay(transform.parent.position, transform.parent.forward) ;
             if (isChest)
             {
-                player.GetComponent<PlayerController>().openContainer();
+                UImanager.openContainer();
                 rayHit.transform.gameObject.GetComponent<Storage>().loadInventory();
             }
         }
