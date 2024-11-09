@@ -91,3 +91,13 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Took a break, did something with console input
 ### 11-08:
 * Seperated Input into a seperate file, added connsole writing and text, just needs the commands filled. Added main menu option to set seed, found some lighting glithes, thats a future problem
+### 11-09:
+* Added a poisson method to generate stuff apart for procedural Generation
+
+
+
+## Known Bugs
+* Camera rotates from body on lag spike
+* Camera doesnt rotate with the body due to new input system
+* Lighting issues on scene switch
+* 
