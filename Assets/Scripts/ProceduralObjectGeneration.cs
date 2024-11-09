@@ -4,7 +4,7 @@ using UnityEngine;
 
 public static class ProceduralObjectGeneration
 {
-    public static List<Vector2> GeneratePoints(float radius, Vector2 sampleRegionSize, int numSamplesBeforeRejection = 30)
+    public static List<Vector2> GeneratePoints(float radius, Vector2 sampleRegionSize, Vector2 transform, int numSamplesBeforeRejection = 30)
     {
         float cellSize = radius / Mathf.Sqrt(2);
         // grid with value of 0 = nothing, value of 1 = something at 0
