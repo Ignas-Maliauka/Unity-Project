@@ -4,7 +4,7 @@ using UnityEngine;
 
 public static class ProceduralObjectGeneration
 {
-    public static List<Vector2> GeneratePoints(float radius, Vector2 sampleRegionSize, Vector2 transform, int numSamplesBeforeRejection = 30)
+    public static List<Vector3> GeneratePoints(float radius, Vector2 sampleRegionSize, int numSamplesBeforeRejection = 30)
     {
         float cellSize = radius / Mathf.Sqrt(2);
         // grid with value of 0 = nothing, value of 1 = something at 0
@@ -38,7 +38,22 @@ public static class ProceduralObjectGeneration
                 spawnPoints.RemoveAt(spawnIndex);
             }
         }
-        return points;
+        List<Vector3> output = new List<Vector3>(points.Count);
+        
+            
+        for (int j = 0; j < points.Count;j++ )
+        {
+            //List<MyStruct> list = {…};
+            //MyStruct ms = list[0];
+            //ms.Name = "MyStruct42";
+            //list[0] = ms;
+            Vector3 temp = new Vector3();
+            temp.x = points[j].x;
+            temp.z = points[j].y;
+            output.Add(temp);
+        }
+        
+        return output;
     }
     static bool IsValid(Vector2 candidate, Vector2 sampleRegionSize, float cellSize, float radius, List<Vector2> points, int[,] grid)
     {
