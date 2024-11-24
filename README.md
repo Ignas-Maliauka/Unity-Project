@@ -93,6 +93,8 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Seperated Input into a seperate file, added connsole writing and text, just needs the commands filled. Added main menu option to set seed, found some lighting glithes, thats a future problem
 ### 11-09:
 * Added a poisson method to generate stuff apart for procedural Generation, added known bug section for me to track bugs and not get sidetracked
+### 11-24:
+* Turiu daug universitetiniu darbu, dabar turejau gera savaitgali, tai sutvarkiau, kad ant gero axis atsirastu random prefabs. Reikia dar sukurti raycastin vietoj kubu ir multiplyinti su kiekvienu random generated tile
 
 
 
