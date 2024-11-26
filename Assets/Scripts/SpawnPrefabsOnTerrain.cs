@@ -21,7 +21,8 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
 
     private void CreateObjects()
     {
-        GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Debug.Log("it happened");
+        GameObject cube;
         cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
         foreach (Vector3 point in points)
         {
@@ -32,6 +33,7 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
             {
                 //Instantiate(cube, hit.transform, transform);
                 Debug.Log(hit.transform.name);
+                Instantiate(cube, hit.point, transform.rotation);
             }
         }
     }

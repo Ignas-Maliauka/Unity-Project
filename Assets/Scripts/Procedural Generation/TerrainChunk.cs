@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class TerrainChunk
@@ -44,7 +45,6 @@ public class TerrainChunk
 
 
         meshObject = new GameObject("Terrain Chunk");
-        meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
         meshRenderer = meshObject.AddComponent<MeshRenderer>();
         meshFilter = meshObject.AddComponent<MeshFilter>();
         meshCollider = meshObject.AddComponent<MeshCollider>();
@@ -69,7 +69,11 @@ public class TerrainChunk
         maxViewDst = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
 
     }
+    public void CreateObjects()
+    {
+        meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
 
+    }
     public void Load()
     {
         ThreadedDataRequester.requestData(() => HeightMapGenerator.generateHeightMap(meshSettings.numVertPerLine, meshSettings.numVertPerLine, heightMapSettings, sampleCentre), OnHeightMapReceived);
@@ -122,6 +126,10 @@ public class TerrainChunk
                 if (lodIndex != previousLODIndex)
                 {
                     LODMesh lodMesh = lodMeshes[lodIndex];
+                    if (lodIndex == 0)
+                    {
+                        lodMesh.mainMesh = true;
+                    }
                     if (lodMesh.hasMesh)
                     {
                         previousLODIndex = lodIndex;
@@ -129,7 +137,7 @@ public class TerrainChunk
                     }
                     else if (!lodMesh.hasRequestedMesh)
                     {
-                        lodMesh.RequestMesh(heightMap, meshSettings);
+                        lodMesh.RequestMesh(heightMap, meshSettings, CreateObjects);
                     }
                 }
 
@@ -193,7 +201,8 @@ class LODMesh
     public bool hasMesh;
     int lod;
     public event System.Action updateCallback;
-
+    public bool mainMesh = false;
+    private Action CreateObjects;
     public LODMesh(int lod)
     {
         this.lod = lod;
@@ -201,14 +210,20 @@ class LODMesh
 
     void OnMeshDataReceived(object meshDataObject)
     {
+        if (mainMesh) { CreateObjects(); }
+        
         mesh = ((MeshData)meshDataObject).createMesh();
         hasMesh = true;
-
         updateCallback();
     }
 
-    public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings)
+    public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings, Action CreateObjects = null)
     {
+        if (mainMesh)
+        {
+            Debug.Log("Inside requestMesh");
+            this.CreateObjects = CreateObjects;
+        }
         hasRequestedMesh = true;
         ThreadedDataRequester.requestData(() => MeshGenerator.generateTerrainMesh(heightMap.values, meshSettings, lod), OnMeshDataReceived);
     }
