@@ -13,6 +13,7 @@ public class TerrainGenerator : MonoBehaviour
     public MeshSettings meshSettings;
     public HeightMapSettings heightMapSettings;
     public TextureData textureSettings;
+    public SpawnPrefabsSettings spawnPrefabsSettings;
 
     private int fixedSizeTerrain;
     public lodInfo[] detailLevels;
@@ -88,7 +89,7 @@ public class TerrainGenerator : MonoBehaviour
                     }
                     else if (viewedChunkCoord.x <= fixedSizeTerrain && viewedChunkCoord.y <= fixedSizeTerrain && viewedChunkCoord.x >= -fixedSizeTerrain && viewedChunkCoord.y >= -fixedSizeTerrain)
                     {
-                        TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord,heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial);
+                        TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord,heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial, spawnPrefabsSettings);
                         terrainChunkDictionary.Add(viewedChunkCoord, newChunk);
                         newChunk.onVisibilityChanged += onVisibilityChanged;
                         newChunk.Load();

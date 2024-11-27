@@ -4,7 +4,7 @@ using UnityEngine;
 public class TerrainChunk
 {
 
-    const float colliderGenerationDistanceThreshold = 5;
+    const float colliderGenerationDistanceThreshold = 500;
     public event System.Action<TerrainChunk, bool> onVisibilityChanged;
     public Vector2 coord;
 
@@ -29,8 +29,8 @@ public class TerrainChunk
     HeightMapSettings heightMapSettings;
     MeshSettings meshSettings;
     Transform viewer;
-
-    public TerrainChunk(Vector2 coord, HeightMapSettings heightMapSettings, MeshSettings meshSettings, lodInfo[] detailLevels, int colliderLODIndex, Transform parent, Transform viewer, Material material)
+    SpawnPrefabsSettings spawnPrefabsSettings;
+    public TerrainChunk(Vector2 coord, HeightMapSettings heightMapSettings, MeshSettings meshSettings, lodInfo[] detailLevels, int colliderLODIndex, Transform parent, Transform viewer, Material material, SpawnPrefabsSettings spawnPrefabsSettings)
     {
         this.coord = coord;
         this.detailLevels = detailLevels;
@@ -38,13 +38,14 @@ public class TerrainChunk
         this.heightMapSettings = heightMapSettings;
         this.meshSettings = meshSettings;
         this.viewer = viewer;
+        this.spawnPrefabsSettings = spawnPrefabsSettings;
 
         sampleCentre = coord * meshSettings.meshWorldSize / meshSettings.meshScale;
         Vector2 position = coord * meshSettings.meshWorldSize;
         bounds = new Bounds(position, Vector2.one * meshSettings.meshWorldSize);
 
 
-        meshObject = new GameObject("Terrain Chunk");
+        meshObject = new GameObject("Terrain Chunk" + coord);
         meshRenderer = meshObject.AddComponent<MeshRenderer>();
         meshFilter = meshObject.AddComponent<MeshFilter>();
         meshCollider = meshObject.AddComponent<MeshCollider>();
@@ -72,7 +73,8 @@ public class TerrainChunk
     public void CreateObjects()
     {
         meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
-
+        meshObject.GetComponent<SpawnPrefabsOnTerrain>().settings = spawnPrefabsSettings;
+        Debug.Log("From the function");
     }
     public void Load()
     {

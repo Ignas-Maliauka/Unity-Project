@@ -97,7 +97,8 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Turiu daug universitetiniu darbu, dabar turejau gera savaitgali, tai sutvarkiau, kad ant gero axis atsirastu random prefabs. Reikia dar sukurti raycastin vietoj kubu ir multiplyinti su kiekvienu random generated tile
 ### 11-26:
 * Raycasting egzistuoja + gerai veikia su objekto kurimu, bet tiktais ant player tile, kurio yra zaidejas, needs more work
-
+### 11-27:
+* Finally i have made trees, taip pat sukuriau prefab generation settings scriptable object, kuris turetu man leisi patogiau keisti objektus, ne tik medi
 
 ## Known Bugs
 * Camera rotates from body on lag spike
