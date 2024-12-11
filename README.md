@@ -99,6 +99,8 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Raycasting egzistuoja + gerai veikia su objekto kurimu, bet tiktais ant player tile, kurio yra zaidejas, needs more work
 ### 11-27:
 * Finally i have made trees, taip pat sukuriau prefab generation settings scriptable object, kuris turetu man leisi patogiau keisti objektus, ne tik medi
+### 12-11:
+* Added rocks and added y rotations, refined debug console commands and added new functions: locking movement, creating items from input
 
 ## Known Bugs
 * Camera rotates from body on lag spike

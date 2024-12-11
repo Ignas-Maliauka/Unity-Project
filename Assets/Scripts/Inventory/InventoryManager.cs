@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class InventoryManager : MonoBehaviour
@@ -15,6 +17,18 @@ public class InventoryManager : MonoBehaviour
         inventoryGrid.transform.parent.gameObject.SetActive(false);
         characterPanel.gameObject.SetActive(true);
         characterPanel.gameObject.SetActive(false);
+    }
+    public bool ifIdExistsCreate(int id)
+    {
+        if (itemList.ElementAtOrDefault(id))
+        {
+            createItem(id);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
     public bool createItem(int itemId, int isFromStorage = 666)
     {   

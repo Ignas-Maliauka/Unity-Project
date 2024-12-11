@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     private float fadeDelay = 3;
     private float gravity = 10;
 
+    public bool movementLocked = false;
 
     private bool jumpReady = true;
     public float jumpCooldown;
@@ -100,17 +101,19 @@ public class PlayerController : MonoBehaviour
     }
     private void movement()
     {
+
         verticalMov = Input.GetAxisRaw("Vertical");
         horizontalMov = Input.GetAxisRaw("Horizontal");
 
         if (onGround)
         {
-            rigidBody.AddRelativeForce(new Vector3(horizontalMov, 0, verticalMov).normalized * speedf * acceleration, ForceMode.Force);
+            if (!movementLocked) { rigidBody.AddRelativeForce(new Vector3(horizontalMov, 0, verticalMov).normalized * speedf * acceleration, ForceMode.Force); }
+            
             gravity = 10;
         }
         else if (!onGround)
         {
-            rigidBody.AddRelativeForce(new Vector3(horizontalMov, 0, verticalMov).normalized * speedf * acceleration * airForce, ForceMode.Force);
+            if (!movementLocked) { rigidBody.AddRelativeForce(new Vector3(horizontalMov, 0, verticalMov).normalized * speedf * acceleration * airForce, ForceMode.Force); }
             rigidBody.AddRelativeForce(Vector3.down.normalized * gravity);
             gravity += Time.deltaTime * 10;
 

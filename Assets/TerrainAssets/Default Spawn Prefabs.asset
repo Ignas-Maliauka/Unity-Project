@@ -21,3 +21,4 @@ MonoBehaviour:
   rejectionSamples: 30
   prefabs:
   - {fileID: 1746016439902434928, guid: 3a4bd13927058dc4a8800d3f27525d60, type: 3}
+  - {fileID: 3732614555544620774, guid: 7c9f9b58ffd56954f8334e0265e77a96, type: 3}

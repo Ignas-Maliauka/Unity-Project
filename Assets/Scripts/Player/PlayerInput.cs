@@ -14,6 +14,12 @@ public class PlayerInput : MonoBehaviour
     public KeyCode jumpKey = KeyCode.Space;
 
     public bool placementMode = false;
+    private bool movementLocked = false;
+    public void toggleMovementLock(bool state)
+    {
+        movementLocked = state;
+        controller.movementLocked = state;
+    }
     private void Start()
     {
         controller = GetComponent<PlayerController>();
@@ -34,40 +40,18 @@ public class PlayerInput : MonoBehaviour
     {
         //pause game
         //allows jumping while paused??
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape)){uiManager.escapeMenu();}
+        if (Input.GetKeyDown(KeyCode.BackQuote)){uiManager.ToggleDebugConsole();}
+        if (!movementLocked)
         {
-            uiManager.escapeMenu();
-        }
-        if (Input.GetKey(jumpKey))
-        {
-            controller.Jump();
-            
-        }
-        if (Input.GetKeyDown(KeyCode.BackQuote))
-        {
-            uiManager.ToggleDebugConsole();
-        }
-        if (Input.GetKeyDown(KeyCode.Tab) && (placementMode == false))
-        {
-            uiManager.InventoryOpen();
-        }
-        if (Input.GetKeyDown(KeyCode.C))
-        {
-            uiManager.CraftingOpen();
+            if (Input.GetKey(jumpKey)){controller.Jump();}
+            if (Input.GetKeyDown(KeyCode.C)){uiManager.CraftingOpen();}
+            if (Input.GetKeyDown(KeyCode.Tab) && (placementMode == false)){uiManager.InventoryOpen();}
+            if (Input.GetKeyDown(KeyCode.E)){interactible.Interacted();}
+            if (Input.GetKey(KeyCode.LeftShift) && playerStats.stamina > 0){controller.running();}
         }
         //playerStats.stamina and health
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            interactible.Interacted();
-        }
 
-        if (Input.GetKey(KeyCode.LeftShift) && playerStats.stamina > 0)
-        {
-            controller.running();
-        }
-        else if (playerStats.stamina < 100)
-        {
-            controller.notRunning();
-        }
+        if (playerStats.stamina < 100){controller.notRunning();}
     }
 }

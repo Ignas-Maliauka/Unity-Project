@@ -1,5 +1,7 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class DebugConsole : MonoBehaviour
 {
@@ -50,15 +52,56 @@ public class DebugConsole : MonoBehaviour
     }
     public void CommandGot()
     {
-        string command = commandLine.text;
-        switch (command)
+        
+        string command = commandLine.text.ToLower();
+        string[] refinedText = command.Split(' ');
+        //for(int i= 0; i < refinedText.Length; i++)
+        //{
+        //    Debug.Log(refinedText[i]);
+        //}
+        
+
+        switch (refinedText[0])
         {
             case "kill":
                 Debug.Log("Death");
+                GameObject.Find("Player").GetComponent<PlayerStats>().health = 0;
+                break;
+            case "give":
+                if (refinedText[1] == "item")
+                {
+                    InventoryManager inv = GameObject.Find("Game Manager").GetComponent<InventoryManager>();
+                    if(Int32.TryParse(refinedText[2], out int result)){
+                        if (inv.ifIdExistsCreate(result)) {
+                            commandLogs.text = "Gave item with id " + refinedText[2] + "\n" + commandLogs.text;
+                        }
+                        else
+                        {
+                            commandLogs.text = "Item with an id of " + command + " doesnt exist "+ "\n" + commandLogs.text;
+                        }
+                    }
+                    else
+                    {
+                        commandLogs.text = "Item with an id of " + command + " doesnt exist " + "\n" + commandLogs.text;
+                    }
+                }
+                else {
+                    commandLogs.text = "Item Id doesn't exist!" + "\n" + commandLogs.text;
+                }
                 break;
             default:
+                commandLogs.text = "Incorrect command: " + command + "\n" + commandLogs.text;
                 break;
         }
-        commandLogs.text = command + "\n" + commandLogs.text;
+    }
+    private void OnEnable()
+    {
+        commandLine.Select();
+    }
+    private void OnDisable()
+    {
+        commandLine.text = "";
+        EventSystem.current.SetSelectedGameObject(null);
     }
 }
+

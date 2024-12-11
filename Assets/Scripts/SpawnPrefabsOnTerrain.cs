@@ -27,10 +27,7 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
             Ray ray = new Ray(coords, Vector3.down);
             if (Physics.Raycast(ray, out RaycastHit hit, 200f, settings.mask))
             {
-                //GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                Instantiate(settings.prefabs[0], hit.point, transform.rotation, transform);
-                //prefab.transform.SetParent(transform);
-                //prefab.transform.position = hit.point;
+                Instantiate(settings.prefabs[Mathf.FloorToInt(Random.value * settings.prefabs.Count)], hit.point, Quaternion.Euler(0, Random.Range(0, 360), 0), transform);
             }
         }
     }

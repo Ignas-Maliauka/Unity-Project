@@ -2,6 +2,7 @@ using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -28,7 +29,7 @@ public class UIManager : MonoBehaviour
     {
         GameOverPanel.gameObject.SetActive(true);
 
-        gameObject.GetComponent<PlayerController>().enabled = false;
+        player.SetActive(false);
         Cursor.lockState = CursorLockMode.None;
 
     }
@@ -74,12 +75,16 @@ public class UIManager : MonoBehaviour
     }
     public void ToggleDebugConsole()
     {
+        EventSystem.current.SetSelectedGameObject(null);
         if (console.activeSelf)
         {
+            player.GetComponent<PlayerInput>().toggleMovementLock(false);
             console.SetActive(false);
         }
         else
         {
+            AllUIOff();
+            player.GetComponent<PlayerInput>().toggleMovementLock(true);
             console.SetActive(true);
         }
     }

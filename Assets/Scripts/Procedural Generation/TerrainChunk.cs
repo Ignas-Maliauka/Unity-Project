@@ -74,7 +74,6 @@ public class TerrainChunk
     {
         meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
         meshObject.GetComponent<SpawnPrefabsOnTerrain>().settings = spawnPrefabsSettings;
-        Debug.Log("From the function");
     }
     public void Load()
     {
@@ -223,7 +222,7 @@ class LODMesh
     {
         if (mainMesh)
         {
-            Debug.Log("Inside requestMesh");
+            Debug.Log("A terrain chunk generated it's prefabs");
             this.CreateObjects = CreateObjects;
         }
         hasRequestedMesh = true;
