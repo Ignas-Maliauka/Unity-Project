@@ -102,6 +102,11 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 ### 12-11:
 * Added rocks and added y rotations, refined debug console commands and added new functions: locking movement, creating items from input
 
+### woho new year 2025
+### 01-07:
+* Resetinau pc i factory settings, instaliavau naujesne unity versija ir updatinau projekta is .22 i .55
+### 01-08:
+* Pasiziurejau i AI making, got confused
 ## Known Bugs
 * Camera rotates from body on lag spike
 * Camera doesnt rotate with the body due to new input system
