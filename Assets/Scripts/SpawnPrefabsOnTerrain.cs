@@ -14,6 +14,7 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
     {
         points = ProceduralObjectGeneration.GeneratePoints(settings.radius, settings.regionSize, settings.rejectionSamples);
         CreateObjects();
+        
     }
 
     private void CreateObjects()

@@ -63,31 +63,32 @@ public class DebugConsole : MonoBehaviour
 
         switch (refinedText[0])
         {
+            case "help":
+                commandLogs.text = "Possible commands:\n" +
+                    "kill - Sets player health to 0\n" +
+                    "give [id] - gives player item with that id\n" +
+                     commandLogs.text;
+                break;
             case "kill":
-                Debug.Log("Death");
                 GameObject.Find("Player").GetComponent<PlayerStats>().health = 0;
                 break;
             case "give":
-                if (refinedText[1] == "item")
-                {
-                    InventoryManager inv = GameObject.Find("Game Manager").GetComponent<InventoryManager>();
-                    if(Int32.TryParse(refinedText[2], out int result)){
-                        if (inv.ifIdExistsCreate(result)) {
-                            commandLogs.text = "Gave item with id " + refinedText[2] + "\n" + commandLogs.text;
-                        }
-                        else
-                        {
-                            commandLogs.text = "Item with an id of " + command + " doesnt exist "+ "\n" + commandLogs.text;
-                        }
+                InventoryManager inv = GameObject.Find("Game Manager").GetComponent<InventoryManager>();
+                if(Int32.TryParse(refinedText[1], out int result)){
+                    if (inv.ifIdExistsCreate(result)) {
+                        commandLogs.text = "Gave item with id " + refinedText[1] + "\n" + commandLogs.text;
                     }
                     else
                     {
-                        commandLogs.text = "Item with an id of " + command + " doesnt exist " + "\n" + commandLogs.text;
+                        commandLogs.text = "Item with an id of " + command + " doesnt exist "+ "\n" + commandLogs.text;
                     }
                 }
-                else {
-                    commandLogs.text = "Item Id doesn't exist!" + "\n" + commandLogs.text;
+                else
+                {
+                    commandLogs.text = "Item with an id of " + command + " doesnt exist " + "\n" + commandLogs.text;
                 }
+                
+                
                 break;
             default:
                 commandLogs.text = "Incorrect command: " + command + "\n" + commandLogs.text;

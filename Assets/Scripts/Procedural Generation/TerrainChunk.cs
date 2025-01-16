@@ -1,4 +1,5 @@
 using System;
+using Unity.AI.Navigation;
 using UnityEngine;
 
 public class TerrainChunk
@@ -7,6 +8,10 @@ public class TerrainChunk
     const float colliderGenerationDistanceThreshold = 500;
     public event System.Action<TerrainChunk, bool> onVisibilityChanged;
     public Vector2 coord;
+
+
+    private GameObject navMeshObject;
+    private NavMeshSurface surface;
 
     GameObject meshObject;
     Vector2 sampleCentre;
@@ -44,13 +49,25 @@ public class TerrainChunk
         Vector2 position = coord * meshSettings.meshWorldSize;
         bounds = new Bounds(position, Vector2.one * meshSettings.meshWorldSize);
 
-
+        // object assigning
         meshObject = new GameObject("Terrain Chunk" + coord);
         meshRenderer = meshObject.AddComponent<MeshRenderer>();
         meshFilter = meshObject.AddComponent<MeshFilter>();
         meshCollider = meshObject.AddComponent<MeshCollider>();
         meshRenderer.material = material;
         meshObject.layer = 7;
+        meshObject.isStatic = true;
+
+        //LoadNavMesh();
+        //navmesh configuration
+        navMeshObject = new GameObject("ChunkNavMesh");
+        navMeshObject.transform.parent = meshObject.transform;
+        navMeshObject.AddComponent<NavMeshSurface>();
+        surface = navMeshObject.GetComponent<NavMeshSurface>();
+        surface.BuildNavMesh();
+
+
+
 
         meshObject.transform.position = new Vector3(position.x, 0, position.y);
         meshObject.transform.parent = parent;
@@ -69,6 +86,10 @@ public class TerrainChunk
 
         maxViewDst = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
 
+    }
+    public void LoadNavMesh()
+    {
+   
     }
     public void CreateObjects()
     {
@@ -222,7 +243,7 @@ class LODMesh
     {
         if (mainMesh)
         {
-            Debug.Log("A terrain chunk generated it's prefabs");
+
             this.CreateObjects = CreateObjects;
         }
         hasRequestedMesh = true;

@@ -44,6 +44,7 @@ public class TerrainGenerator : MonoBehaviour
         meshWorldSize = meshSettings.meshWorldSize;
         chunksVisibleInViewDistance = Mathf.RoundToInt(maxViewDistance / meshWorldSize);
         updateVisibleChunks();
+        
     }
 
     private void Update()

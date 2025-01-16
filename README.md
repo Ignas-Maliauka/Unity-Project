@@ -107,8 +107,12 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Resetinau pc i factory settings, instaliavau naujesne unity versija ir updatinau projekta is .22 i .55
 ### 01-08:
 * Pasiziurejau i AI making, got confused
+### 01-16:
+* Sharpened some features, tried adding feature for chunks to load seperate navmeshes that would need to be linked later but ran into issues of how to pass data
 ## Known Bugs
 * Camera rotates from body on lag spike
 * Camera doesnt rotate with the body due to new input system
 * Lighting issues on scene switch
-* 
+* Sprinting is fucked
+* navMeshIssues
+* No AI
