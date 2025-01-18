@@ -109,6 +109,8 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Pasiziurejau i AI making, got confused
 ### 01-16:
 * Sharpened some features, tried adding feature for chunks to load seperate navmeshes that would need to be linked later but ran into issues of how to pass data
+### 01-18:
+* Stuck on this stupid navmesh garbo
 ## Known Bugs
 * Camera rotates from body on lag spike
 * Camera doesnt rotate with the body due to new input system

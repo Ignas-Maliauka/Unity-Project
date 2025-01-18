@@ -58,13 +58,7 @@ public class TerrainChunk
         meshObject.layer = 7;
         meshObject.isStatic = true;
 
-        //LoadNavMesh();
-        //navmesh configuration
-        navMeshObject = new GameObject("ChunkNavMesh");
-        navMeshObject.transform.parent = meshObject.transform;
-        navMeshObject.AddComponent<NavMeshSurface>();
-        surface = navMeshObject.GetComponent<NavMeshSurface>();
-        surface.BuildNavMesh();
+        
 
 
 
@@ -84,13 +78,20 @@ public class TerrainChunk
             }
         }
 
+        
         maxViewDst = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
 
     }
-    public void LoadNavMesh()
-    {
-   
-    }
+    //public void LoadNavMesh()
+    //{
+    //    Debug.Log("navMeshLoaded");
+    //    //navmesh configuration
+    //    navMeshObject = new GameObject("ChunkNavMesh");
+    //    navMeshObject.transform.parent = meshObject.transform;
+    //    navMeshObject.AddComponent<NavMeshSurface>();
+    //    surface = navMeshObject.GetComponent<NavMeshSurface>();
+    //    surface.BuildNavMesh();
+    //}
     public void CreateObjects()
     {
         meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
@@ -159,7 +160,7 @@ public class TerrainChunk
                     }
                     else if (!lodMesh.hasRequestedMesh)
                     {
-                        lodMesh.RequestMesh(heightMap, meshSettings, CreateObjects);
+                        lodMesh.RequestMesh(heightMap, meshSettings, CreateObjects);//, LoadNavMesh
                     }
                 }
 
@@ -225,6 +226,7 @@ class LODMesh
     public event System.Action updateCallback;
     public bool mainMesh = false;
     private Action CreateObjects;
+    private Action BakeNavMesh;
     public LODMesh(int lod)
     {
         this.lod = lod;
@@ -232,19 +234,22 @@ class LODMesh
 
     void OnMeshDataReceived(object meshDataObject)
     {
-        if (mainMesh) { CreateObjects(); }
+        if (mainMesh) { CreateObjects(); 
+            //BakeNavMesh(); 
+        }
         
         mesh = ((MeshData)meshDataObject).createMesh();
         hasMesh = true;
         updateCallback();
     }
 
-    public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings, Action CreateObjects = null)
+    public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings, Action CreateObjects = null, Action loadNavMesh = null)
     {
         if (mainMesh)
         {
 
             this.CreateObjects = CreateObjects;
+        //BakeNavMesh = loadNavMesh;
         }
         hasRequestedMesh = true;
         ThreadedDataRequester.requestData(() => MeshGenerator.generateTerrainMesh(heightMap.values, meshSettings, lod), OnMeshDataReceived);
