@@ -12,7 +12,8 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
     Vector3 coords;
     void Start()
     {
-        
+        //Debug.Log("From spawning prefabs :))))");
+
         points = ProceduralObjectGeneration.GeneratePoints(settings.radius, settings.regionSize, settings.rejectionSamples);
 
 

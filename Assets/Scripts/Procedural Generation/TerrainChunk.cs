@@ -5,7 +5,7 @@ using UnityEngine;
 public class TerrainChunk
 {
 
-    const float colliderGenerationDistanceThreshold = 500;
+    const float colliderGenerationDistanceThreshold = 5000;
     public event System.Action<TerrainChunk, bool> onVisibilityChanged;
     public Vector2 coord;
 
@@ -94,6 +94,8 @@ public class TerrainChunk
     //}
     public void CreateObjects()
     {
+        //Debug.LogWarning("FROM LOD MESH" + meshObject.name);
+
         meshObject.AddComponent<SpawnPrefabsOnTerrain>().settings = spawnPrefabsSettings;
         //meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
 
@@ -237,6 +239,7 @@ class LODMesh
     {
 
         if (mainMesh) { CreateObjects(); 
+            mainMesh = false;
         }
         
         mesh = ((MeshData)meshDataObject).createMesh();

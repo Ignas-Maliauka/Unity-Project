@@ -111,6 +111,9 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Sharpened some features, tried adding feature for chunks to load seperate navmeshes that would need to be linked later but ran into issues of how to pass data
 ### 01-18:
 * Stuck on this stupid navmesh garbo
+### 02-04:
+* With new vigor from 2025 LT gamejam, i decided to fix some very complicated stuff, limited map and stuff to make generating map kinda work, but need a loading screen or stuff like player camera will get seperated
+* Still need to add a navmesh, after the map has been cooked, but for that i need to figure out what to do with LOD meshes, either just make it unoptimised and dont have LOD or generate both meshes, and cook only with the first main one
 ## Known Bugs
 * Camera rotates from body on lag spike
 * Camera doesnt rotate with the body due to new input system

@@ -35,7 +35,7 @@ public class TerrainGenerator : MonoBehaviour
     //}
     private void Start()
     {
-        fixedSizeTerrain = meshSettings.fixedNumberOfChunksSquared / 2;
+        fixedSizeTerrain = meshSettings.fixedNumberOfChunksSquared /2;
         textureSettings.ApplyToMaterial(mapMaterial);
         textureSettings.updateMeshHeights(mapMaterial, heightMapSettings.minHeight, heightMapSettings.maxHeight);
 
