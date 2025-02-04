@@ -52,7 +52,6 @@ public static class ProceduralObjectGeneration
             temp.z = points[j].y;
             output.Add(temp);
         }
-        
         return output;
     }
     static bool IsValid(Vector2 candidate, Vector2 sampleRegionSize, float cellSize, float radius, List<Vector2> points, int[,] grid)

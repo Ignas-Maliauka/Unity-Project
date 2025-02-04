@@ -8,11 +8,14 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
 {
     public float chunkSize = 170;
     public SpawnPrefabsSettings settings;
-    List<Vector3> points;
+    List<Vector3> points = new List<Vector3>();
     Vector3 coords;
     void Start()
     {
+        
         points = ProceduralObjectGeneration.GeneratePoints(settings.radius, settings.regionSize, settings.rejectionSamples);
+
+
         CreateObjects();
         
     }

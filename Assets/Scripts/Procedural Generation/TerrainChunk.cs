@@ -94,8 +94,9 @@ public class TerrainChunk
     //}
     public void CreateObjects()
     {
-        meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
-        meshObject.GetComponent<SpawnPrefabsOnTerrain>().settings = spawnPrefabsSettings;
+        meshObject.AddComponent<SpawnPrefabsOnTerrain>().settings = spawnPrefabsSettings;
+        //meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
+
     }
     public void Load()
     {
@@ -145,14 +146,10 @@ public class TerrainChunk
                         break;
                     }
                 }
-
                 if (lodIndex != previousLODIndex)
                 {
                     LODMesh lodMesh = lodMeshes[lodIndex];
-                    if (lodIndex == 0)
-                    {
-                        lodMesh.mainMesh = true;
-                    }
+                    
                     if (lodMesh.hasMesh)
                     {
                         previousLODIndex = lodIndex;
@@ -160,7 +157,12 @@ public class TerrainChunk
                     }
                     else if (!lodMesh.hasRequestedMesh)
                     {
-                        lodMesh.RequestMesh(heightMap, meshSettings, CreateObjects);//, LoadNavMesh
+                        if (lodIndex == 0)
+                        {
+                            
+                            lodMesh.RequestMesh(heightMap, meshSettings, CreateObjects, true);//, LoadNavMesh
+                        }
+                        lodMesh.RequestMesh(heightMap, meshSettings);//, LoadNavMesh
                     }
                 }
 
@@ -226,7 +228,6 @@ class LODMesh
     public event System.Action updateCallback;
     public bool mainMesh = false;
     private Action CreateObjects;
-    private Action BakeNavMesh;
     public LODMesh(int lod)
     {
         this.lod = lod;
@@ -234,8 +235,8 @@ class LODMesh
 
     void OnMeshDataReceived(object meshDataObject)
     {
+
         if (mainMesh) { CreateObjects(); 
-            //BakeNavMesh(); 
         }
         
         mesh = ((MeshData)meshDataObject).createMesh();
@@ -243,11 +244,13 @@ class LODMesh
         updateCallback();
     }
 
-    public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings, Action CreateObjects = null, Action loadNavMesh = null)
+    public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings, Action CreateObjects = null, bool mainLOD = false)
     {
-        if (mainMesh)
+        
+        
+        if (mainLOD)
         {
-
+            mainMesh = true;
             this.CreateObjects = CreateObjects;
         //BakeNavMesh = loadNavMesh;
         }
