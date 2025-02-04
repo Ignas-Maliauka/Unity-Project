@@ -49,9 +49,9 @@ public class PlayerInput : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Tab) && (placementMode == false)){uiManager.InventoryOpen();}
             if (Input.GetKeyDown(KeyCode.E)){interactible.Interacted();}
             if (Input.GetKey(KeyCode.LeftShift) && playerStats.stamina > 0){controller.running();}
+            else if (playerStats.stamina < 100) { controller.notRunning(); }
         }
         //playerStats.stamina and health
 
-        if (playerStats.stamina < 100){controller.notRunning();}
     }
 }

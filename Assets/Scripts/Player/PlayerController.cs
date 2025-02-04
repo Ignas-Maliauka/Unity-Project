@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     private float verticalMov;
     private float horizontalMov;
     private float speedf;
+    private float staminaRegen = 5;
     private float fadeTime = 3;
     private float fadeDelay = 3;
     private float gravity = 10;
@@ -130,7 +131,7 @@ public class PlayerController : MonoBehaviour
     {
         if (fadeTime >= fadeDelay)
         {
-            playerStats.stamina += Time.deltaTime * 5;
+            playerStats.stamina += Time.deltaTime * staminaRegen;
         }
 
         speedf = baseSpeed;

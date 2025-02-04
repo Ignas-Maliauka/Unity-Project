@@ -116,8 +116,7 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Still need to add a navmesh, after the map has been cooked, but for that i need to figure out what to do with LOD meshes, either just make it unoptimised and dont have LOD or generate both meshes, and cook only with the first main one
 ## Known Bugs
 * Camera rotates from body on lag spike
-* Camera doesnt rotate with the body due to new input system
 * Lighting issues on scene switch
-* Sprinting is fucked
+* Sprinting is fucked (25-02-04)
 * navMeshIssues
 * No AI
