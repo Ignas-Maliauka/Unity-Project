@@ -11,7 +11,7 @@ public class UIManager : MonoBehaviour
     public Image PausePanel;
     public Image GameOverPanel;
     public GameObject player;
-
+    public static bool lockConsole = true;
     [SerializeField] private GameObject console;
     [SerializeField] private GameObject options;
     [SerializeField] private GameObject mainHud;
@@ -84,7 +84,10 @@ public class UIManager : MonoBehaviour
         else
         {
             AllUIOff();
-            player.GetComponent<PlayerInput>().toggleMovementLock(true);
+            if (lockConsole)
+            {
+                player.GetComponent<PlayerInput>().toggleMovementLock(true);
+            }
             console.SetActive(true);
         }
     }

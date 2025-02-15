@@ -19,7 +19,7 @@ public class DebugConsole : MonoBehaviour
     public TextMeshProUGUI commandLogs;
     private void Awake()
     {
-        if(instance != null)
+        if (instance != null)
         {
             Destroy(instance);
             Debug.Log("debug console instance destroyed");
@@ -32,10 +32,13 @@ public class DebugConsole : MonoBehaviour
     }
     private void Start()
     {
+        InvokeRepeating("DisplayFPS", 0, 1);
         horizontalVelocityText = transform.GetChild(1).GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>();
         verticalVelocityText = transform.GetChild(1).GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>();
         fpsCounter = transform.GetChild(1).GetChild(2).GetChild(0).GetComponent<TextMeshProUGUI>();
     }
+    //fps
+    private int frames = 0;
     private void Update()
     {
         if (verticalVelocity == 10f)
@@ -48,7 +51,13 @@ public class DebugConsole : MonoBehaviour
         }
 
         horizontalVelocityText.text = horizontalVelocity.ToString();
-        fpsCounter.text = (1.0f / Time.deltaTime).ToString();
+        frames++;
+        //fpsCounter.text = (1.0f / Time.deltaTime).ToString();
+    }
+    private void DisplayFPS()
+    {
+        fpsCounter.text = frames.ToString();
+        frames = 0;
     }
     public void CommandGot()
     {
@@ -71,6 +80,10 @@ public class DebugConsole : MonoBehaviour
                 break;
             case "kill":
                 GameObject.Find("Player").GetComponent<PlayerStats>().health = 0;
+                break;
+            case "lock":
+                UIManager.lockConsole = false;
+                commandLogs.text = "Reopen the console to see changed state" + "\n" + commandLogs.text;
                 break;
             case "give":
                 InventoryManager inv = GameObject.Find("Game Manager").GetComponent<InventoryManager>();
@@ -97,7 +110,10 @@ public class DebugConsole : MonoBehaviour
     }
     private void OnEnable()
     {
-        commandLine.Select();
+        if(UIManager.lockConsole == true)
+        {
+            commandLine.Select();
+        }
     }
     private void OnDisable()
     {

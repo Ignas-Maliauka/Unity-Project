@@ -20,18 +20,21 @@
 * |Debug langas|(tereik komandu)
 * |Issiaiskinti ta keista camera bug, gali prirekti rewritinti visa camera controller kad tai atrasi|(padariau kazka, veliau gal reiks camera interpoliation (spejimas kad ant lag spike engine toliau rotatina inputa))
 * |Setting menu| (Yra meniu bet nera settingu)
+* |Pabandyti subuildinti| (Suveike, bet zaidimas kolkas garbage kad kazka ten buildinti)
 * Pradeti daryti gameplay, reikia kokiu strukturu ir kazkokio budo zaidejui gauti itemu
+* Biome system
+* Geresne procedural objektu kurimas
+* Need better models for buildables + figure out how the system would work
 * Need to add lighting, sounds, particle effects
 * Prideti multiplayer
+* Reikia zaidejo modelio
 * Fix animation of swinging, its decent but will need to be fixed one day
 * Refacture code for gods sake (never)
-* Pabandyti subuildinti
-
 ## Things of note
 
 * Pakeiciau canvas size i not constant, del to migtukai neveike, reikia gameobject button component perkelti i apacia del kazkokio buggo
 * Friction veikia keistai, charakteri veikia jo collider friction, zemes friction ir player drag.
-
+* Jei kamera arti objektu ir ji clipinasi, pakeisk fokusa i mazesni objekta su F
 ## Idea 
 
 Principas - zaidimas, kuris tures lootinimo gameplay and base defense, kaip 7dtd bet veikianti
@@ -120,6 +123,8 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * NavMesh sekmingai susikuria, kai pasileidzia zaidimas
 ## Known Bugs
 * Camera rotates from body on lag spike
+* Camera sensitivity changes on big play, resolution problem?
 * Lighting issues on scene switch
 * navMeshIssues - susikuriant kartais atsiranda iskirpimai meshe, greiciausiai sukeliami objektu kaip medziai
 * No AI
+* Gun is not equipable
