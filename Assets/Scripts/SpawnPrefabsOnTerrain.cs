@@ -35,5 +35,7 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
                 Instantiate(settings.prefabs[Mathf.FloorToInt(Random.value * settings.prefabs.Count)], hit.point, Quaternion.Euler(0, Random.Range(0, 360), 0), transform);
             }
         }
+        TerrainChunk.chunksLoaded++;
+        TerrainGenerator.LoadNavMesh();
     }
 }

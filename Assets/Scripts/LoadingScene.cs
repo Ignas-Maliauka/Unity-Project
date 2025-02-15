@@ -8,6 +8,7 @@ public class LoadingScene : MonoBehaviour
     [SerializeField] private GameObject loadingScreen;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private Slider loadingSlider;
+    
     public void LoadLevelButton(string levelToLoad)
     {
         mainMenu.SetActive(false);
@@ -25,4 +26,5 @@ public class LoadingScene : MonoBehaviour
             yield return null;
         }
     }
+    
 }

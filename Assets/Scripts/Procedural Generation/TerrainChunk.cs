@@ -4,14 +4,14 @@ using UnityEngine;
 
 public class TerrainChunk
 {
-
+    public static int chunksLoaded = 0;
     const float colliderGenerationDistanceThreshold = 5000;
     public event System.Action<TerrainChunk, bool> onVisibilityChanged;
     public Vector2 coord;
 
 
-    private GameObject navMeshObject;
-    private NavMeshSurface surface;
+    //private GameObject navMeshObject;
+    //private NavMeshSurface surface;
 
     GameObject meshObject;
     Vector2 sampleCentre;
@@ -37,6 +37,7 @@ public class TerrainChunk
     SpawnPrefabsSettings spawnPrefabsSettings;
     public TerrainChunk(Vector2 coord, HeightMapSettings heightMapSettings, MeshSettings meshSettings, lodInfo[] detailLevels, int colliderLODIndex, Transform parent, Transform viewer, Material material, SpawnPrefabsSettings spawnPrefabsSettings)
     {
+
         this.coord = coord;
         this.detailLevels = detailLevels;
         this.colliderLODIndex = colliderLODIndex;
@@ -161,10 +162,10 @@ public class TerrainChunk
                     {
                         if (lodIndex == 0)
                         {
-                            
+                            //Debug.LogWarning("creating MEsh");
                             lodMesh.RequestMesh(heightMap, meshSettings, CreateObjects, true);//, LoadNavMesh
                         }
-                        lodMesh.RequestMesh(heightMap, meshSettings);//, LoadNavMesh
+                        //lodMesh.RequestMesh(heightMap, meshSettings);//, LoadNavMesh
                     }
                 }
 
@@ -245,6 +246,9 @@ class LODMesh
         mesh = ((MeshData)meshDataObject).createMesh();
         hasMesh = true;
         updateCallback();
+
+        
+
     }
 
     public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings, Action CreateObjects = null, bool mainLOD = false)

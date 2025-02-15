@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.AI.Navigation;
 using UnityEngine;
 
 public class TerrainGenerator : MonoBehaviour
@@ -17,7 +18,7 @@ public class TerrainGenerator : MonoBehaviour
 
     private int fixedSizeTerrain;
     public lodInfo[] detailLevels;
-    
+
     public Transform viewer;
     public Material mapMaterial;
 
@@ -27,6 +28,10 @@ public class TerrainGenerator : MonoBehaviour
 
     Dictionary<Vector2, TerrainChunk> terrainChunkDictionary = new Dictionary<Vector2, TerrainChunk>();
 
+
+
+    private static NavMeshSurface surface;
+
     List<TerrainChunk> visibleTerrainChunks = new List<TerrainChunk>();
     //[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     //static void init()
@@ -35,7 +40,7 @@ public class TerrainGenerator : MonoBehaviour
     //}
     private void Start()
     {
-        fixedSizeTerrain = meshSettings.fixedNumberOfChunksSquared /2;
+        fixedSizeTerrain = meshSettings.fixedNumberOfChunksSquared / 2;
         textureSettings.ApplyToMaterial(mapMaterial);
         textureSettings.updateMeshHeights(mapMaterial, heightMapSettings.minHeight, heightMapSettings.maxHeight);
 
@@ -44,24 +49,43 @@ public class TerrainGenerator : MonoBehaviour
         meshWorldSize = meshSettings.meshWorldSize;
         chunksVisibleInViewDistance = Mathf.RoundToInt(maxViewDistance / meshWorldSize);
         updateVisibleChunks();
-        
-    }
+        //LoadNavMesh();
 
+        //Invoke("LoadNavMesh", 2);
+
+    }
+    public static void LoadNavMesh(bool loadingByForce = false)
+    {
+
+        if (TerrainChunk.chunksLoaded == 9 || loadingByForce)//change this when size changes
+        {
+            Debug.Log("navMeshLoaded");
+            //navmesh configuration
+            surface = GameObject.Find("NavMeshLoader").GetComponent<NavMeshSurface>();
+            surface.BuildNavMesh();
+            TerrainChunk.chunksLoaded = 0;
+
+        }
+    }
     private void Update()
     {
-        viewerPosition = new Vector2(viewer.position.x, viewer.position.z);
-
-        if (viewerPosition != viewerPostitionOld)
+        if (Input.GetKeyDown(KeyCode.T))
         {
-            foreach(TerrainChunk chunk in visibleTerrainChunks)
-            {
-                chunk.updateCollisionMesh();
-            }
+            LoadNavMesh(true);
         }
-        if ((viewerPostitionOld - viewerPosition).sqrMagnitude > sqrViewerMoveThresholdChunkUpdate){
-            viewerPostitionOld = viewerPosition;
-            updateVisibleChunks();
-        }
+        //viewerPosition = new Vector2(viewer.position.x, viewer.position.z);
+
+        //if (viewerPosition != viewerPostitionOld)
+        //{
+        //    foreach(TerrainChunk chunk in visibleTerrainChunks)
+        //    {
+        //        chunk.updateCollisionMesh();
+        //    }
+        //}
+        //if ((viewerPostitionOld - viewerPosition).sqrMagnitude > sqrViewerMoveThresholdChunkUpdate){
+        //    viewerPostitionOld = viewerPosition;
+        //    updateVisibleChunks();
+        //}
     }
     void updateVisibleChunks()
     {
