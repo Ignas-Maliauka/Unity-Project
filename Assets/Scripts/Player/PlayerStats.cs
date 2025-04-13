@@ -11,6 +11,33 @@ public class PlayerStats : MonoBehaviour
     private List<Items> idList;
     public Slider healthSlider;
     public Slider staminaSlider;
+
+    public struct Afflictions 
+    {
+        //Injuries ----------------
+        //bools
+        public int head;
+        public int rightHand;
+        public int leftHand;
+        public int rightLeg;
+        public int leftLeg;
+        public int torso;
+
+        //bleeding
+        public bool headBleed;
+        public bool rightHandBleed;
+        public bool leftHandBleed;
+        public bool rightLegBleed;
+        public bool leftLegBleed;
+        public bool torsoBleed;
+
+        //afflictions ----------------
+        public bool concusion;
+        
+    } ;
+    public Afflictions playerState;
+
+
     [Header("Equiped Items")]
     public int rightHand = 0;
     public int leftHand = 0;
@@ -31,6 +58,7 @@ public class PlayerStats : MonoBehaviour
     {
         mainCamera = GameObject.Find("Main Camera");
         idList = inventoryManager.itemList;
+        ResetState();
     }
     private void Update()
     {
@@ -69,4 +97,25 @@ public class PlayerStats : MonoBehaviour
         Destroy(viewModel.gameObject);
         viewModel = null;
     }
+    public void ResetState()
+    {
+        //Injury
+        playerState.head = 100;
+        playerState.rightHand = 100; 
+        playerState.leftHand = 100; 
+        playerState.rightLeg = 100; 
+        playerState.leftLeg = 100;
+        playerState.torso = 100; 
+
+        //bleeding
+        playerState.headBleed = false;
+        playerState.rightHandBleed = false;
+        playerState.leftHandBleed = false;
+        playerState.rightLegBleed = false;
+        playerState.leftLegBleed = false;
+        playerState.torsoBleed = false;
+
+        //afflictions ----------------
+        playerState.concusion = false;
+}
 }

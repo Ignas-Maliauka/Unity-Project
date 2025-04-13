@@ -83,7 +83,7 @@ public static class Noise
 [System.Serializable]
 public class NoiseSettings
 {
-    public float scale = 50;
+    public float scale = 1;
     [Tooltip("Each extra octave is more increased in detail by persistence and lacunarity. All octaves are added together to gain one noise map")]
     public int octaves = 4;
     [Range(0, 1), Tooltip("Controls decrease in amplitude of octaves")]

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   autoUpdate: 1
   layers:
-  - texture: {fileID: 2800000, guid: a7f347c28bd9b174882f166e64a6453a, type: 3}
+  - texture: {fileID: 2800000, guid: 0e012d7bda12e8444a7fec2ec04e8a2a, type: 3}
     tint: {r: 0, g: 0.08232772, b: 0.745283, a: 0}
     tintStrength: 0
     startHeight: 0
@@ -44,7 +44,7 @@ MonoBehaviour:
     startHeight: 0.395
     blendStrength: 0.063
     textureScale: 0
-  - texture: {fileID: 2800000, guid: a7f347c28bd9b174882f166e64a6453a, type: 3}
+  - texture: {fileID: 2800000, guid: 2429085135ee66846a7d8f6d01722b4d, type: 3}
     tint: {r: 1, g: 1, b: 1, a: 0}
     tintStrength: 0
     startHeight: 0.549

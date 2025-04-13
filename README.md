@@ -121,6 +121,9 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Mokinausi naudoti blender, pasimokinau is donut guy, susikuriau bandage model ir pagaliau pradedu suprasti kaip texturas exportinti
 ### 02-15:
 * NavMesh sekmingai susikuria, kai pasileidzia zaidimas
+### 04-13:
+* Got a job a month ago (03-04), so progress is going to be slowed, especialy because i will get confused through different programming languages
+* Started implementing a health system
 ## Known Bugs
 * Camera rotates from body on lag spike
 * Camera sensitivity changes on big play, resolution problem?

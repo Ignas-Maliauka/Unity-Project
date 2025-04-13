@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   autoUpdate: 1
   noiseSettings:
-    scale: 50
+    scale: 100
     octaves: 4
     persistance: 0.5
     lacunarity: 1
