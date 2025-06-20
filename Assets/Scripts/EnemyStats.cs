@@ -4,7 +4,6 @@ using UnityEngine;
 public class EnemyStats : ScriptableObject
 {
     public enum states { idle, searching, chasing, attacking };
-    public states currentState;
     public float sightRange;
     public float attackRange;
     public int maxHealth;

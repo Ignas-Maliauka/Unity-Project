@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -15,6 +14,7 @@ public class EnemyBlobAi : MonoBehaviour
     private GameObject player;
     private NavMeshAgent agent;
     private Vector3 walkPoint;
+    private EnemyStats.states currentState;
     private void Start()
     {
         player = GameObject.Find("Player");
@@ -25,55 +25,61 @@ public class EnemyBlobAi : MonoBehaviour
         timeLoop += Time.deltaTime;
         idleTimer += Time.deltaTime;
 
-        if (timeLoop >= loopMax)
+        if ((transform.position - player.transform.position).magnitude <= stats.attackRange)
         {
-            Debug.Log(stats.currentState);
-            timeLoop = 0;
-            CheckState();
+            currentState = EnemyStats.states.attacking;
         }
+        if (EnemyStats.states.attacking == currentState)
+        {
+            if ((transform.position - player.transform.position).magnitude <= stats.attackRange)
+            {
+                Attack();
+            }
+            else
+            {
+                currentState = EnemyStats.states.chasing;
+            }
+        }
+        else
+        {
+            if (timeLoop >= loopMax)
+            {
+                CheckState();
+                timeLoop = 0;
+            }
+        }
+        
+
     }
     private void CheckState()
     {
-        switch (stats.currentState) {
+        switch (currentState)
+        {
             case EnemyStats.states.idle:
                 Idling();
                 break;
             case EnemyStats.states.searching:
                 if (Physics.CheckSphere(transform.position, stats.sightRange, stats.targetLayers))
                 {
-                    stats.currentState = EnemyStats.states.chasing;
+                    currentState = EnemyStats.states.chasing;
                 }
                 else
                 {
                     Searching();
-                }              
+                }
                 break;
             case EnemyStats.states.chasing:
-                if((transform.position - player.transform.position).magnitude <= stats.attackRange)
-                {
-                    stats.currentState = EnemyStats.states.attacking;
-                }
-                else if ((transform.position - player.transform.position).magnitude < stats.sightRange * 2)
+                if ((transform.position - player.transform.position).magnitude < stats.sightRange * 2)
                 {
                     Chasing();
                 }
                 else
                 {
-                    stats.currentState = EnemyStats.states.idle;
-                }
-                break;
-            case EnemyStats.states.attacking:
-                if((transform.position - player.transform.position).magnitude <= stats.attackRange)
-                {
-                    Attack();
-                }
-                else
-                {
-                    stats.currentState = EnemyStats.states.chasing;
+                    currentState = EnemyStats.states.idle;
                 }
                 break;
             default:
-                stats.currentState = EnemyStats.states.idle;
+                currentState = EnemyStats.states.idle;
                 break;
         }
     }
@@ -88,16 +94,16 @@ public class EnemyBlobAi : MonoBehaviour
             agent.SetDestination(walkPoint);
         }
         Vector3 distanceToDestination = transform.position - walkPoint;
-        if(distanceToDestination.magnitude < 1f)
+        if (distanceToDestination.magnitude < 1f)
         {
             //might need to make it idle here, stop it from moving towards destination more
-            stats.currentState = EnemyStats.states.idle;
+            currentState = EnemyStats.states.idle;
             walkPointSet = false;
-        } 
+        }
     }
     private void Attack()
     {
-
+        agent.ResetPath();
     }
     private void Chasing()
     {
@@ -107,7 +113,7 @@ public class EnemyBlobAi : MonoBehaviour
     {
         if (idleTimer >= 3)
         {
-            stats.currentState = EnemyStats.states.searching;
+            currentState = EnemyStats.states.searching;
             idleTimer = 0;
         }
 
