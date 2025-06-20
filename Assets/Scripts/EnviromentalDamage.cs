@@ -17,7 +17,7 @@ public class EnviromentalDamage : MonoBehaviour
 
             //push player away... fix this
             Rigidbody rb = collision.gameObject.GetComponent<Rigidbody>();
-            Vector3 veloc = -rb.velocity;
+            Vector3 veloc = -rb.linearVelocity;
             rb.AddForce(veloc * 3, ForceMode.Impulse);
         }
     }

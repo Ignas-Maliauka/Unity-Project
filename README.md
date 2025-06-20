@@ -124,6 +124,8 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 ### 04-13:
 * Got a job a month ago (03-04), so progress is going to be slowed, especialy because i will get confused through different programming languages
 * Started implementing a health system
+### 06-20:
+* Updated to unity 6.1
 ## Known Bugs
 * Camera rotates from body on lag spike
 * Camera sensitivity changes on big play, resolution problem?

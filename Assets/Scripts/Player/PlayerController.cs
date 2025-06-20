@@ -51,11 +51,11 @@ public class PlayerController : MonoBehaviour
         onGround = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, groundLayerMask);
         if (onGround)
         {
-            rigidBody.drag = groundDrag;
+            rigidBody.linearDamping = groundDrag;
         }
         else
         {
-            rigidBody.drag = 1;
+            rigidBody.linearDamping = 1;
         }
 
 
@@ -63,7 +63,7 @@ public class PlayerController : MonoBehaviour
         speedLimit();
         if(DebugConsole.instance != null)
         {
-            DebugConsole.instance.horizontalVelocity = rigidBody.velocity.magnitude;
+            DebugConsole.instance.horizontalVelocity = rigidBody.linearVelocity.magnitude;
             DebugConsole.instance.verticalVelocity = gravity;
         }
     }
@@ -79,7 +79,7 @@ public class PlayerController : MonoBehaviour
         {
             jumpReady = false;
             Invoke(nameof(resetJump), jumpCooldown);
-            rigidBody.velocity = new Vector3(rigidBody.velocity.x, 0, rigidBody.velocity.z);
+            rigidBody.linearVelocity = new Vector3(rigidBody.linearVelocity.x, 0, rigidBody.linearVelocity.z);
             rigidBody.AddForce(Vector3.up * jumpHeight, ForceMode.Impulse);
             playerStats.stamina -= 10;
             fadeTime = 0;
@@ -93,11 +93,11 @@ public class PlayerController : MonoBehaviour
 
     private void speedLimit()
     {
-        Vector3 flatSpeed = new Vector3(rigidBody.velocity.x, 0, rigidBody.velocity.z);
+        Vector3 flatSpeed = new Vector3(rigidBody.linearVelocity.x, 0, rigidBody.linearVelocity.z);
         if(flatSpeed.magnitude > speedf)
         {
             Vector3 limitedSpeed = flatSpeed.normalized * speedf;
-            rigidBody.velocity = new Vector3(limitedSpeed.x, rigidBody.velocity.y, limitedSpeed.z);
+            rigidBody.linearVelocity = new Vector3(limitedSpeed.x, rigidBody.linearVelocity.y, limitedSpeed.z);
         }
     }
     private void movement()
