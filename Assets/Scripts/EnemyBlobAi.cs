@@ -7,9 +7,6 @@ public class EnemyBlobAi : MonoBehaviour
     private float loopMax = 0.5f;
     private float idleTimer = 0;
     public EnemyStats stats;
-    private bool withinRange = false;
-    private bool withinAttackRange = false;
-    private bool walkingToDestination = false;
     private bool walkPointSet = false;
     private GameObject player;
     private NavMeshAgent agent;
@@ -120,8 +117,8 @@ public class EnemyBlobAi : MonoBehaviour
     }
     private void NewWalkPoint()
     {
-        float randomX = UnityEngine.Random.Range(-stats.walkPointRange, stats.walkPointRange);
-        float randomZ = UnityEngine.Random.Range(-stats.walkPointRange, stats.walkPointRange);
+        float randomX = Random.Range(-stats.walkPointRange, stats.walkPointRange);
+        float randomZ = Random.Range(-stats.walkPointRange, stats.walkPointRange);
 
         walkPoint = new Vector3(randomX + transform.position.x, transform.position.y, transform.position.z + randomZ);
 
