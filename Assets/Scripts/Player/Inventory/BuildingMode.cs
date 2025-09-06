@@ -42,7 +42,7 @@ public class BuildingMode : MonoBehaviour
         //if right click, cancel and refund structure
         else if (Input.GetKeyDown(KeyCode.Mouse1))
         {
-            gameManager.GetComponent<InventoryManager>().createItem(gameObject.GetComponent<Id>().id);
+            gameManager.GetComponent<InventoryManager>().createItem(gameObject.GetComponent<Id>().item);
             player.GetComponent<PlayerInput>().placementUnlock();
             Destroy(gameObject);
         }

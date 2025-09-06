@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 984e358257db8ff4d9bb6d7631d6063b, type: 3}
-  m_Name: Pistol
+  m_Name: Wood
   m_EditorClassIdentifier: 
-  id: 2
+  id: 6
   durability: 100
-  itemName: Pistol
-  description: BANG
-  Sprite: {fileID: 21300000, guid: c576a0d5ad264434eabac19981c4c2ab, type: 3}
-  model: {fileID: 7702034893716061879, guid: d057578fad752a143a66bf27cece7d4e, type: 3}
+  itemName: Wood
+  description: Material to build stuff
+  Sprite: {fileID: 21300000, guid: cc1208033b43be54591272b00c036766, type: 3}
+  model: {fileID: 1493958779012120596, guid: b9de24523a11d714db3851b5f0f9d527, type: 3}
   buildingModel: {fileID: 0}
-  itemViewModel: {fileID: 3750257899776885501, guid: 620ed1659f73fa34a9c1ab9012bb23f4, type: 3}
+  itemViewModel: {fileID: 0}
   itemType: 2

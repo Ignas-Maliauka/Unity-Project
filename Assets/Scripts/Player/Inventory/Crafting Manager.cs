@@ -66,7 +66,7 @@ public class CraftingManager : MonoBehaviour
             }
         }
         //add the crafted item into inventory
-        inventory.createItem(CraftableTarget.id);
+        inventory.createItem(ScriptableItemDatabase.Instance.items[CraftableTarget.id]);
         
 
     }

@@ -10,18 +10,23 @@ public class UseLine : MonoBehaviour
     public GameObject player;
 
     GameObject item;
-    public int itemId;
-    public InventoryManager inventoryManager;
+    private Items itemId;
+    private InventoryManager inventoryManager;
     public GameObject containerInventory;
     public UIManager UImanager;
-    bool somethingIS = false;
+    private bool somethingIS = false;
 
+    private void Awake()
+    {
+        inventoryManager = GameObject.Find("Player").GetComponent<InventoryManager>();
+    }
     public void Interacted()
     {
         if(somethingIS == true)
         {
-            if (inventoryManager.createItem(itemId) == true)
+            if (inventoryManager.createItem(itemId))
             {
+
                 Destroy(item);
                 somethingIS = false;
             }
@@ -43,7 +48,7 @@ public class UseLine : MonoBehaviour
         {
             //Debug.Log("useLine entered a trigger");
             somethingIS = true;
-            itemId =other.gameObject.GetComponent<Id>().id;
+            itemId =other.gameObject.GetComponent<Id>().item;
             item = other.gameObject;
         }
     }
@@ -52,7 +57,7 @@ public class UseLine : MonoBehaviour
         if (other.gameObject.tag == "Item")
         {
             somethingIS = false;
-            itemId = 0;
+            itemId = null;
             item = other.gameObject;
             other.gameObject.GetComponent<Outline>().enabled = false;
         }

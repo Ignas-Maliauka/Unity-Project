@@ -58,7 +58,6 @@ public class PlayerStats : MonoBehaviour
     {
         mainCamera = GameObject.Find("Main Camera");
         inventoryManager = GetComponent<InventoryManager>();
-        idList = inventoryManager.itemList;
         ResetState();
     }
     private void Update()
@@ -81,7 +80,7 @@ public class PlayerStats : MonoBehaviour
         if (rightHand == 0)
         {
             rightHand = id;
-            rightHandSlot.GetComponent<ItemDisplay>().reinstantiate(idList[id]);
+            rightHandSlot.GetComponent<ItemDisplay>().reinstantiate(ScriptableItemDatabase.Instance.items[id]);
             viewModel = Instantiate(gunModel, mainCamera.transform);
             return true;//everything ok!
 

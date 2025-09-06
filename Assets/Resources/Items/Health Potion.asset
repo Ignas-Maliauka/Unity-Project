@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 984e358257db8ff4d9bb6d7631d6063b, type: 3}
-  m_Name: Hammer
+  m_Name: Health Potion
   m_EditorClassIdentifier: 
-  id: 4
+  id: 2
   durability: 100
-  itemName: Hammer
-  description: It's hammering time!
-  Sprite: {fileID: 21300000, guid: 1dc34b16e982e4d4b813b0abf37ba23c, type: 3}
-  model: {fileID: 6281101178085938268, guid: c8d5284d8e2c9864194cb425f6096c81, type: 3}
+  itemName: Health Potion
+  description: Heals
+  Sprite: {fileID: 21300000, guid: 8253dc39d9becb04bbab2e3e109cb3ce, type: 3}
+  model: {fileID: 1862380810084362449, guid: 2702372533e926749baf1925735ad30b, type: 3}
   buildingModel: {fileID: 0}
-  itemViewModel: {fileID: 1640451345286139477, guid: 41797448c52b0bc41a33863848b777b7, type: 3}
-  itemType: 3
+  itemViewModel: {fileID: 0}
+  itemType: 1

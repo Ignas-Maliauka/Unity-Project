@@ -9,20 +9,21 @@ public class InventoryManager : MonoBehaviour
     public GameObject characterPanel;
     public GameObject containerPanel;
     public GameObject itemSlot;
+    public int maxInventorySize;
     private GameObject Container;
-    public List<Items> itemList = new List<Items>();
+    public List<Items> inventory = new List<Items>();
     private void Start()
     {
-        inventoryGrid.transform.parent.gameObject.SetActive(true);
-        inventoryGrid.transform.parent.gameObject.SetActive(false);
-        characterPanel.gameObject.SetActive(true);
-        characterPanel.gameObject.SetActive(false);
+        //inventoryGrid.transform.parent.gameObject.SetActive(true);
+        //inventoryGrid.transform.parent.gameObject.SetActive(false);
+        //characterPanel.gameObject.SetActive(true);
+        //characterPanel.gameObject.SetActive(false);
     }
     public bool ifIdExistsCreate(int id)
     {
-        if (itemList.ElementAtOrDefault(id))
+        if (ScriptableItemDatabase.Instance.items[id])
         {
-            createItem(id);
+            createItem(ScriptableItemDatabase.Instance.items[id]);
             return true;
         }
         else
@@ -30,45 +31,47 @@ public class InventoryManager : MonoBehaviour
             return false;
         }
     }
-    public bool createItem(int itemId, int isFromStorage = 666)
-    {   
-        for(int i = 0; i < 20; i++) 
+    public bool createItem(Items item, int isFromStorage = 666)
+    {
+        Debug.Log(item);
+
+        for (int i = 0; i < maxInventorySize; i++) 
         {
-            int target = inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().id;
-            if (target != 0)
+            if (inventory.Contains(item))
             {
                 
             }
             else
             {
-                inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(itemList[itemId]);
-                if (isFromStorage != 666)
-                {
-                    Container.GetComponent<Storage>().removeItem(isFromStorage);
-                }
+               inventory.Add(item);
+                //inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(itemList[itemId]);
+                //if (isFromStorage != 666)
+                //{
+                //    Container.GetComponent<Storage>().removeItem(isFromStorage);
+                //}
                 return true;
             }
         }
         return false;
     }
-    public bool storeItem(int itemId)
-    {
-        for (int i = 0; i < 15; i++)
-        {
-            int target = containerPanel.transform.GetChild(i).GetComponent<ItemDisplay>().id;
-            if (target != 0)
-            {
+    //public bool storeItem(int itemId)
+    //{
+    //    for (int i = 0; i < 15; i++)
+    //    {
+    //        int target = containerPanel.transform.GetChild(i).GetComponent<ItemDisplay>().id;
+    //        if (target != 0)
+    //        {
 
-            }
-            else
-            {
-                containerPanel.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(itemList[itemId]);
-                Container.GetComponent<Storage>().itemList[i] = itemList[itemId];
-                return true;
-            }
-        }
-        return false;
-    }
+    //        }
+    //        else
+    //        {
+    //            containerPanel.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(itemList[itemId]);
+    //            Container.GetComponent<Storage>().itemList[i] = itemList[itemId];
+    //            return true;
+    //        }
+    //    }
+    //    return false;
+    //}
     public void loadInventoryUI(List<Items> itemList, GameObject lastOpenedChest)
     {
         for (int i = 0; i < 15; i++)

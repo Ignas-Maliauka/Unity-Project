@@ -12,7 +12,7 @@ public class ThreadedDataRequester : MonoBehaviour
 
     void Awake()
     {
-        instance = FindObjectOfType<ThreadedDataRequester>();
+        instance = FindAnyObjectByType<ThreadedDataRequester>();
     }
 
     public static void requestData(Func<object> generateData, Action<object> callback)

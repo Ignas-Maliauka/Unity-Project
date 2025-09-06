@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 984e358257db8ff4d9bb6d7631d6063b, type: 3}
   m_Name: Stone
   m_EditorClassIdentifier: 
-  id: 6
+  id: 5
   durability: 100
   itemName: Stone
   description: Useful for crafting stuff

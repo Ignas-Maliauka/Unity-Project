@@ -65,7 +65,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: ffb250c9995c91246965c248e6aa7e1d, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: a09aad9802fee644699f7d71f31d9d47, type: 2}
     - target: {fileID: 919132149155446097, guid: ffb250c9995c91246965c248e6aa7e1d, type: 3}
@@ -130,10 +130,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7702034893716061879}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -162,7 +162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5d0ee4ca82013d4099b83db1a7cc708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  id: 2
+  item: {fileID: 11400000, guid: 9954b3af4d362dd4c9637873ceb81967, type: 2}
 --- !u!114 &-3802597717324366100
 MonoBehaviour:
   m_ObjectHideFlags: 0
