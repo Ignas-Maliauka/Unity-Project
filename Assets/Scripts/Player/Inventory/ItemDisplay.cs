@@ -28,7 +28,7 @@ public class ItemDisplay : MonoBehaviour
     private void Awake()
     {
         player = GameObject.Find("Player");
-        inventoryManager = GameObject.Find("Game Manager").GetComponent<InventoryManager>();
+        inventoryManager = player.GetComponent<InventoryManager>();
         clear();
     }
 

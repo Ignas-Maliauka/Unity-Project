@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class PlayerStats : MonoBehaviour
 {
-    public InventoryManager inventoryManager;
+    private InventoryManager inventoryManager;
     public UIManager uiManager;
     public GameObject equipmentTab;
     private GameObject mainCamera;
@@ -57,6 +57,7 @@ public class PlayerStats : MonoBehaviour
     private void Start()
     {
         mainCamera = GameObject.Find("Main Camera");
+        inventoryManager = GetComponent<InventoryManager>();
         idList = inventoryManager.itemList;
         ResetState();
     }
