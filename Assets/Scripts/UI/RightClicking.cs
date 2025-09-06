@@ -6,8 +6,14 @@ using UnityEngine.UIElements;
 
 public class RightClicking : MonoBehaviour
 {
-    public ItemDisplay item;
-    public GameObject panel;
+    private ItemDisplay item;
+    private GameObject panel;
+    private void Start()
+    {
+        item = transform.parent.GetComponent<ItemDisplay>();
+        GameObject canvas = GameObject.Find("Main Canvas");
+        panel = canvas.transform.Find("Contextual Menu").gameObject;
+    }
     public void OnMouseClick()
     {
         if (Input.GetMouseButtonUp(0))
@@ -19,7 +25,7 @@ public class RightClicking : MonoBehaviour
         {
             // On Click Right button
             //item.dropItem();
-            if(item.id != 0)
+            if(item.item.id != 0)
             {
                 panel.transform.position = transform.parent.position;
                 panel.SetActive(true);

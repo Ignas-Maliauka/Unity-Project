@@ -130,6 +130,8 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Started playing around with armatures of a slime enemy
 ### 06-22:
 * Created a few animations in blender and imported to unity, its not the best thing but i am learning.... slowly
+### 09-06:
+* Did a lot of refactoring, Inventory previously was atachted to a worldwide game object but now it is a part of the player
 ## Known Bugs
 * Camera rotates from body on lag spike
 * Camera sensitivity changes on big play, resolution problem?

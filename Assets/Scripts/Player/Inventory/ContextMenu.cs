@@ -8,8 +8,8 @@ public class ContextMenu : MonoBehaviour
     public ItemDisplay lastItem;
     public void Moved(ItemDisplay item)
     {
-        transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = item.nameItem.text;
-        transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = item.description.text;
+        transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = item.item.itemName;
+        transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = item.item.description;
         lastItem = item;
     }
     public void clearItem()

@@ -108,15 +108,17 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 00000000
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -281,7 +283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   item: {fileID: 6090723566981485138}
-  panel: {fileID: 0}
+  panel: {fileID: 8347743243615983879, guid: adac5505035c18a488ffcbaf8074f2a1, type: 3}
 --- !u!114 &1071283996444234406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,15 +421,17 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -536,15 +540,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 250ca8dcfeb25e3439b0b1111d687b30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  items: {fileID: 11400000, guid: cfe75f28021412a4ebb6c92779d30237, type: 2}
+  item: {fileID: 0}
   nameItem: {fileID: 4214919386118588675}
   description: {fileID: 1349134058857345468}
   objectSprite: {fileID: 8520702772739237116}
   model: {fileID: 0}
   buildingModel: {fileID: 0}
   id: 0
+  durability: 0
   itemType: 0
   itemViewModel: {fileID: 0}
-  isEmpty: 1
-  buildingMode: {fileID: 0}
-  Slot: 1
+  Slot: 0

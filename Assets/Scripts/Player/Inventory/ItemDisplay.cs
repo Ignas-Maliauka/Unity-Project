@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class ItemDisplay : MonoBehaviour
 {
-    public Items items;
+    public Items item;
     
 
     public TextMeshProUGUI nameItem;
@@ -20,7 +20,7 @@ public class ItemDisplay : MonoBehaviour
     public Items.typeItem itemType;
     public GameObject itemViewModel;
 
-    public BuildingMode buildingMode;
+    //public BuildingMode buildingMode;
     public enum equipmentSlot {none, RH, LH, Head, Torso, Backpack, Storage};
     public equipmentSlot Slot = equipmentSlot.none;
     private GameObject player;
@@ -92,19 +92,19 @@ public class ItemDisplay : MonoBehaviour
         //    }
     }
 
-public void dropItem()
+    public void dropItem()
     {
-        if(id != 0 && Slot == equipmentSlot.Storage)
+        if(item.id != 0 && Slot == equipmentSlot.Storage)
         {
-            GameObject newItem = Instantiate(model, player.transform.TransformPoint(new Vector3(0, 0, 1)), player.transform.GetChild(0).rotation);//models drop in incorrect angles!                                                                                                              //new Quaternion(player.transform.GetChild(0).rotation.x, player.transform.rotation.y, player.transform.rotation.z, player.transform.rotation.w)
+            GameObject newItem = Instantiate(item.model, player.transform.TransformPoint(new Vector3(0, 0, 1)), player.transform.GetChild(0).rotation);//models drop in incorrect angles!                                                                                                              //new Quaternion(player.transform.GetChild(0).rotation.x, player.transform.rotation.y, player.transform.rotation.z, player.transform.rotation.w)
             Rigidbody rb = newItem.GetComponent<Rigidbody>();
             rb.AddRelativeForce(Vector3.forward * 7, ForceMode.Impulse);
             inventoryManager.removeFromStorage(transform.GetSiblingIndex());
             clear();
         }
-        else if (id != 0)
+        else if (item.id != 0)
         {
-            GameObject newItem = Instantiate(model, player.transform.TransformPoint(new Vector3(0, 0, 1)), player.transform.GetChild(0).rotation);//models drop in incorrect angles!                                                                                                              //new Quaternion(player.transform.GetChild(0).rotation.x, player.transform.rotation.y, player.transform.rotation.z, player.transform.rotation.w)
+            GameObject newItem = Instantiate(item.model, player.transform.TransformPoint(new Vector3(0, 0, 1)), player.transform.GetChild(0).rotation);//models drop in incorrect angles!                                                                                                              //new Quaternion(player.transform.GetChild(0).rotation.x, player.transform.rotation.y, player.transform.rotation.z, player.transform.rotation.w)
             Rigidbody rb = newItem.GetComponent<Rigidbody>();
             rb.AddRelativeForce(Vector3.forward * 7, ForceMode.Impulse);
             clear();
@@ -121,7 +121,7 @@ public void dropItem()
 
     public void reinstantiate(Items newItem)
     {
-        items = newItem;
+        item = newItem;
         objectSprite.sprite = newItem.Sprite;
         nameItem.text = newItem.itemName;
         description.text = newItem.description;

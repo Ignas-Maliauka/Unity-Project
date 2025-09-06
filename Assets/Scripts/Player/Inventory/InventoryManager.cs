@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -14,10 +15,14 @@ public class InventoryManager : MonoBehaviour
     public List<Items> inventory = new List<Items>();
     private void Start()
     {
-        //inventoryGrid.transform.parent.gameObject.SetActive(true);
-        //inventoryGrid.transform.parent.gameObject.SetActive(false);
-        //characterPanel.gameObject.SetActive(true);
-        //characterPanel.gameObject.SetActive(false);
+        for (int i = 0; i < maxInventorySize; i++)
+        {
+            Instantiate(itemSlot, inventoryGrid.transform);
+        }
+        inventoryGrid.transform.parent.gameObject.SetActive(true);
+        inventoryGrid.transform.parent.gameObject.SetActive(false);
+        characterPanel.gameObject.SetActive(true);
+        characterPanel.gameObject.SetActive(false);
     }
     public bool ifIdExistsCreate(int id)
     {
@@ -33,26 +38,33 @@ public class InventoryManager : MonoBehaviour
     }
     public bool createItem(Items item, int isFromStorage = 666)
     {
-        Debug.Log(item);
-
-        for (int i = 0; i < maxInventorySize; i++) 
+        if (inventory.Count == maxInventorySize || item.id == 0)
         {
-            if (inventory.Contains(item))
+            return false;
+        }
+
+        inventory.Add(item);
+        ReloadItemDisplay();
+        //if (isFromStorage != 666)
+        //{
+        //    Container.GetComponent<Storage>().removeItem(isFromStorage);
+        //}
+        return true;
+            
+    }
+    private void ReloadItemDisplay()
+    {
+        for (int i = 0; i < maxInventorySize; i++)
+        {
+            if(i < inventory.Count)
             {
-                
+                inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(inventory[i]);
             }
             else
             {
-               inventory.Add(item);
-                //inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(itemList[itemId]);
-                //if (isFromStorage != 666)
-                //{
-                //    Container.GetComponent<Storage>().removeItem(isFromStorage);
-                //}
-                return true;
+                inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(ScriptableItemDatabase.Instance.items[0]);
             }
         }
-        return false;
     }
     //public bool storeItem(int itemId)
     //{
@@ -74,7 +86,7 @@ public class InventoryManager : MonoBehaviour
     //}
     public void loadInventoryUI(List<Items> itemList, GameObject lastOpenedChest)
     {
-        for (int i = 0; i < 15; i++)
+        for (int i = 0; i < maxInventorySize; i++)
         {
             containerPanel.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(itemList[i]);
             Container = lastOpenedChest;
@@ -86,38 +98,20 @@ public class InventoryManager : MonoBehaviour
     }
     public bool findInInventory(Items item)
     {
-
-        for(int i = 0; i < 20; i++)
+        if (inventory.Contains(item))
         {
-            if (inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().items == item)
-            {
-                return true;
-            }
-            
+            return true;
         }
         return false;
     }
-    public int findInInventoryId(Items item)
-    {
-
-        for (int i = 0; i < 20; i++)
-        {
-            if (inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().items == item)
-            {
-                return i;
-            }
-
-        }
-        return -1;
-    }
     public bool removeFromInventory(Items item)
     {
-        int target = findInInventoryId(item);
-        if ( target == -1)
+        if (inventory.Contains(item))
         {
-            return false;
+            inventory.Remove(item);
+            return true;
+
         }
-        inventoryGrid.transform.GetChild(target).GetComponent<ItemDisplay>().clear();
-        return true;
+        return false;
     }
 } 
