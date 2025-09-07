@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class ItemDisplay : MonoBehaviour
@@ -100,6 +97,7 @@ public class ItemDisplay : MonoBehaviour
             Rigidbody rb = newItem.GetComponent<Rigidbody>();
             rb.AddRelativeForce(Vector3.forward * 7, ForceMode.Impulse);
             inventoryManager.removeFromStorage(transform.GetSiblingIndex());
+
             clear();
         }
         else if (item.id != 0)
@@ -108,6 +106,7 @@ public class ItemDisplay : MonoBehaviour
             Rigidbody rb = newItem.GetComponent<Rigidbody>();
             rb.AddRelativeForce(Vector3.forward * 7, ForceMode.Impulse);
             clear();
+            inventoryManager.inventory[(int.Parse(gameObject.name))] = ScriptableItemDatabase.Instance.items[0];
             if (Slot != equipmentSlot.none)// jeigu slot nera inventorius arba conteineris, removinti item || kai daugiau slotu bus, reiks cia pakeisti
             {
                 player.GetComponent<PlayerStats>().removeItem();

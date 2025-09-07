@@ -13,11 +13,15 @@ public class InventoryManager : MonoBehaviour
     public int maxInventorySize;
     private GameObject Container;
     public List<Items> inventory = new List<Items>();
+    private Items[] itemDatabase;
     private void Start()
     {
+        itemDatabase = ScriptableItemDatabase.Instance.items;
         for (int i = 0; i < maxInventorySize; i++)
         {
-            Instantiate(itemSlot, inventoryGrid.transform);
+            GameObject inventorySlot = Instantiate(itemSlot, inventoryGrid.transform);
+            inventorySlot.name = i.ToString();
+            inventory.Add(itemDatabase[0]);
         }
         inventoryGrid.transform.parent.gameObject.SetActive(true);
         inventoryGrid.transform.parent.gameObject.SetActive(false);
@@ -26,9 +30,9 @@ public class InventoryManager : MonoBehaviour
     }
     public bool ifIdExistsCreate(int id)
     {
-        if (ScriptableItemDatabase.Instance.items[id])
+        if (itemDatabase[id])
         {
-            createItem(ScriptableItemDatabase.Instance.items[id]);
+            createItem(itemDatabase[id]);
             return true;
         }
         else
@@ -38,18 +42,25 @@ public class InventoryManager : MonoBehaviour
     }
     public bool createItem(Items item, int isFromStorage = 666)
     {
-        if (inventory.Count == maxInventorySize || item.id == 0)
+        if (item.id == 0)
         {
             return false;
         }
 
-        inventory.Add(item);
-        ReloadItemDisplay();
+        for (int i = 0; i < maxInventorySize; i++)
+        {
+            if (inventory[i] == itemDatabase[0])
+            {
+                inventory[i] = item;
+                ReloadItemDisplay();
+                return true;
+            }
+        }
         //if (isFromStorage != 666)
         //{
         //    Container.GetComponent<Storage>().removeItem(isFromStorage);
         //}
-        return true;
+        return false;
             
     }
     private void ReloadItemDisplay()
@@ -62,7 +73,7 @@ public class InventoryManager : MonoBehaviour
             }
             else
             {
-                inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(ScriptableItemDatabase.Instance.items[0]);
+                inventoryGrid.transform.GetChild(i).GetComponent<ItemDisplay>().reinstantiate(itemDatabase[0]);
             }
         }
     }

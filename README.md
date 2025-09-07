@@ -132,6 +132,8 @@ Decided to make the game around 2024-08-XX(start of month). Decided to log at 20
 * Created a few animations in blender and imported to unity, its not the best thing but i am learning.... slowly
 ### 09-06:
 * Did a lot of refactoring, Inventory previously was atachted to a worldwide game object but now it is a part of the player
+### 09-07:
+* More refactoring, i am also thinking of simplifining readme, because i probably should just track everything in github
 ## Known Bugs
 * Camera rotates from body on lag spike
 * Camera sensitivity changes on big play, resolution problem?
