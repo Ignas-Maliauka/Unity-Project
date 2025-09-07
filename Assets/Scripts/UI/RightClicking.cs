@@ -19,7 +19,7 @@ public class RightClicking : MonoBehaviour
         if (Input.GetMouseButtonUp(0))
         {
             // On Click left
-            item.useItem();
+            item.useItemDisplay();
         }
         if (Input.GetMouseButtonUp(1))
         {

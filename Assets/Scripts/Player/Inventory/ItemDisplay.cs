@@ -30,75 +30,42 @@ public class ItemDisplay : MonoBehaviour
 
 
 
-    public void useItem()
+    public void useItemDisplay()
     {
-        //    if (id == 0) { }//do nothing if the clicked item is empty
-        //    else if (player.GetComponent<PlayerController>().uiManager.storage.gameObject.activeSelf && Slot == equipmentSlot.none)//move item if container open, and item is from inventoy
-        //    {
-        //        //if (inventoryManager.storeItem(id))
-        //        //{
-        //        //    clear();
-        //        //}
-        //    }
-        //    else if (Slot == equipmentSlot.Storage)//if item is in container - move back to inventory
-        //    {
-        //        inventoryManager.createItem(id, transform.GetSiblingIndex());
-        //        clear();
-        //    }
-        //    else if (itemType == Items.typeItem.Structure)//what to do with a structure
-        //    {
-        //        //do a placement mode
-        //        if (buildingModel != null)
-        //        {
-        //            Instantiate(buildingModel);
-        //            player.GetComponent<PlayerInput>().placementLock();
-        //            //clear after going into placement mode, if canceled, create another item
-        //            clear();
-
-        //        }
-
-        //    }
-        //    else if (itemType == Items.typeItem.Consumable)//what to do with consumable (if this list is big, maybe add another script)
-        //    {
-        //        switch (id)
-        //        {
-        //            case 1:
-        //                player.GetComponent<PlayerStats>().health += 50;
-
-        //                break;
-        //            default:
-        //                Debug.Log("Consumable item doesn't exist");
-        //                break;
-        //        }
-        //        clear();
-        //    }
-        //    else if (itemType == Items.typeItem.Weapon)//Equip weapon to the character
-        //    {
-        //        if (player.GetComponent<PlayerStats>().equipWeapon(id, itemViewModel) && Slot == equipmentSlot.none)
-        //        {
-        //            clear();
-        //        }
-        //        else if (Slot == equipmentSlot.RH)
-        //        {
-        //            inventoryManager.createItem(id);
-        //            player.GetComponent<PlayerStats>().removeItem();
-        //            clear();
-        //        }
-        //    }
+        if (Slot == equipmentSlot.none)
+        {
+            if (player.GetComponent<ItemUsage>().useItem(item, Slot, int.Parse(gameObject.name)))
+            {
+                clear();
+                player.GetComponent<InventoryManager>().inventory[int.Parse(gameObject.name)] = ScriptableItemDatabase.Instance.items[0];
+            }
+        }
+        else
+        {
+            if (player.GetComponent<ItemUsage>().useItem(item, Slot))
+            {
+                clear();
+            }
+        }
     }
 
     public void dropItemDisplay()
     {
-        if (player.GetComponent<ItemUsage>().dropItem(item, Slot, int.Parse(gameObject.name)))
+        if (Slot == equipmentSlot.none)
         {
-            clear();
+            if (player.GetComponent<ItemUsage>().dropItem(item, Slot, int.Parse(gameObject.name)))
+            {
+                clear();
+            }
+        }
+        else
+        {
+            if (player.GetComponent<ItemUsage>().dropItem(item, Slot))
+            {
+                clear();
+            }
         }
     }
-    //public void destroyItem()
-    //{
-    //    Destroy(gameObject);
-    //}
-
     public void reinstantiate(Items newItem)
     {
         item = newItem;
