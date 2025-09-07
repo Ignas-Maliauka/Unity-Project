@@ -14,7 +14,7 @@ public class ContextMenu : MonoBehaviour
     }
     public void clearItem()
     {
-        lastItem.dropItem();
+        lastItem.dropItemDisplay();
         gameObject.SetActive(false);
     }
     public void closeMenu()

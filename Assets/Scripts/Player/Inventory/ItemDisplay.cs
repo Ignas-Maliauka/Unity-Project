@@ -21,11 +21,9 @@ public class ItemDisplay : MonoBehaviour
     public enum equipmentSlot {none, RH, LH, Head, Torso, Backpack, Storage};
     public equipmentSlot Slot = equipmentSlot.none;
     private GameObject player;
-    private InventoryManager inventoryManager;
     private void Awake()
     {
         player = GameObject.Find("Player");
-        inventoryManager = player.GetComponent<InventoryManager>();
         clear();
     }
 
@@ -89,28 +87,11 @@ public class ItemDisplay : MonoBehaviour
         //    }
     }
 
-    public void dropItem()
+    public void dropItemDisplay()
     {
-        if(item.id != 0 && Slot == equipmentSlot.Storage)
+        if (player.GetComponent<ItemUsage>().dropItem(item, Slot, int.Parse(gameObject.name)))
         {
-            GameObject newItem = Instantiate(item.model, player.transform.TransformPoint(new Vector3(0, 0, 1)), player.transform.GetChild(0).rotation);//models drop in incorrect angles!                                                                                                              //new Quaternion(player.transform.GetChild(0).rotation.x, player.transform.rotation.y, player.transform.rotation.z, player.transform.rotation.w)
-            Rigidbody rb = newItem.GetComponent<Rigidbody>();
-            rb.AddRelativeForce(Vector3.forward * 7, ForceMode.Impulse);
-            inventoryManager.removeFromStorage(transform.GetSiblingIndex());
-
             clear();
-        }
-        else if (item.id != 0)
-        {
-            GameObject newItem = Instantiate(item.model, player.transform.TransformPoint(new Vector3(0, 0, 1)), player.transform.GetChild(0).rotation);//models drop in incorrect angles!                                                                                                              //new Quaternion(player.transform.GetChild(0).rotation.x, player.transform.rotation.y, player.transform.rotation.z, player.transform.rotation.w)
-            Rigidbody rb = newItem.GetComponent<Rigidbody>();
-            rb.AddRelativeForce(Vector3.forward * 7, ForceMode.Impulse);
-            clear();
-            inventoryManager.inventory[(int.Parse(gameObject.name))] = ScriptableItemDatabase.Instance.items[0];
-            if (Slot != equipmentSlot.none)// jeigu slot nera inventorius arba conteineris, removinti item || kai daugiau slotu bus, reiks cia pakeisti
-            {
-                player.GetComponent<PlayerStats>().removeItem();
-            }
         }
     }
     //public void destroyItem()
