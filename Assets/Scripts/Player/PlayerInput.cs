@@ -8,7 +8,6 @@ public class PlayerInput : MonoBehaviour
     private PlayerStats playerStats;
     private PlayerController controller;
     public UIManager uiManager;
-    public GameObject cameraObject;
     private UseLine interactible;
     [Header("Keybinds")]
     public KeyCode jumpKey = KeyCode.Space;
@@ -24,7 +23,7 @@ public class PlayerInput : MonoBehaviour
     {
         controller = GetComponent<PlayerController>();
         playerStats = GetComponent<PlayerStats>();
-        interactible = cameraObject.gameObject.GetComponentInChildren<UseLine>();
+        interactible = GetComponent<UseLine>();
     }
 
     public void placementLock()
