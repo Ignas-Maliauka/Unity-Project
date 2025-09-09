@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,14 +9,13 @@ public class PlayerStats : MonoBehaviour
     public UIManager uiManager;
     public GameObject equipmentTab;
     private GameObject mainCamera;
-    private List<Items> idList;
     public Slider healthSlider;
     public Slider staminaSlider;
+    [System.Serializable]
 
     public struct Afflictions 
     {
         //Injuries ----------------
-        //bools
         public int head;
         public int rightHand;
         public int leftHand;
@@ -24,12 +24,12 @@ public class PlayerStats : MonoBehaviour
         public int torso;
 
         //bleeding
-        public bool headBleed;
-        public bool rightHandBleed;
-        public bool leftHandBleed;
-        public bool rightLegBleed;
-        public bool leftLegBleed;
-        public bool torsoBleed;
+        public float headBleed;
+        public float rightHandBleed;
+        public float leftHandBleed;
+        public float rightLegBleed;
+        public float leftLegBleed;
+        public float torsoBleed;
 
         //afflictions ----------------
         public bool concusion;
@@ -37,13 +37,13 @@ public class PlayerStats : MonoBehaviour
     } ;
     public Afflictions playerState;
 
-
+    
     [Header("Equiped Items")]
-    public int rightHand = 0;
-    public int leftHand = 0;
-    public int head = 0;
-    public int chest = 0;
-    public int backpack = 0;
+    public Items rightHand;
+    public Items leftHand;
+    public Items head;
+    public Items chest;
+    public Items backpack;
     [Header("Equipment Slots")]
     public GameObject rightHandSlot;
     public GameObject leftHandSlot;
@@ -59,7 +59,8 @@ public class PlayerStats : MonoBehaviour
         mainCamera = GameObject.Find("Main Camera");
         inventoryManager = GetComponent<InventoryManager>();
         ResetState();
-    }
+        resetEquipment();
+}
     private void Update()
     {
         // limiting stamina so it doesnt go out of bounds
@@ -73,27 +74,71 @@ public class PlayerStats : MonoBehaviour
             uiManager.gameOverCall();
         }
     }
-
-
-    public bool equipWeapon(int id, GameObject gunModel)
+    private void FixedUpdate()
     {
-        if (rightHand == 0)
+        bleedCheck();
+
+    }
+    private void bleedCheck()
+    {
+        const float bleedBase = 0.5f;
+        const float bleedDecay = 0.01f;
+
+        if (playerState.headBleed > 0)
         {
-            rightHand = id;
-            rightHandSlot.GetComponent<ItemDisplay>().reinstantiate(ScriptableItemDatabase.Instance.items[id]);
-            viewModel = Instantiate(gunModel, mainCamera.transform);
+            float decayAmount = (bleedBase + playerState.headBleed * bleedDecay) * Time.deltaTime;
+            playerState.headBleed -= decayAmount;
+            health -= decayAmount * 0.8f;
+        }
+        if (playerState.rightHandBleed != 0)
+        {
+            float decayAmount = (bleedBase + playerState.rightHandBleed * bleedDecay) * Time.deltaTime;
+            playerState.rightHandBleed -= decayAmount;
+            health -= decayAmount * 0.2f;
+        }
+        if (playerState.leftHandBleed != 0)
+        {
+            float decayAmount = (bleedBase + playerState.leftHand * bleedDecay) * Time.deltaTime;
+            playerState.leftHandBleed -= decayAmount;
+            health -= decayAmount * 0.2f;
+        }
+        if (playerState.rightLegBleed != 0)
+        {
+            float decayAmount = (bleedBase + playerState.rightLegBleed * bleedDecay) * Time.deltaTime;
+            playerState.rightLegBleed -= decayAmount;
+            health -= decayAmount * 0.3f;
+        }
+        if (playerState.leftLegBleed != 0)
+        {
+            float decayAmount = (bleedBase + playerState.leftLegBleed * bleedDecay) * Time.deltaTime;
+            playerState.leftLegBleed -= decayAmount;
+            health -= decayAmount * 0.3f;
+        }
+        if (playerState.torsoBleed != 0)
+        {
+            float decayAmount = (bleedBase + playerState.torsoBleed * bleedDecay) * Time.deltaTime;
+            playerState.torsoBleed -= decayAmount;
+            health -= decayAmount * 0.7f;
+        }
+    }
+    public bool equipWeapon(Items item, GameObject model)
+    {
+        if (rightHand == ScriptableItemDatabase.Instance.items[0])
+        {
+            rightHand = item;
+            rightHandSlot.GetComponent<ItemDisplay>().reinstantiate(item);
+            viewModel = Instantiate(model, mainCamera.transform);
             return true;//everything ok!
 
         }
         else 
         {
-
             return false;//something exists!
         }
     }
     public void removeItem()
     {
-        rightHand = 0;
+        rightHand = ScriptableItemDatabase.Instance.items[0];
         Destroy(viewModel.gameObject);
         viewModel = null;
     }
@@ -108,14 +153,22 @@ public class PlayerStats : MonoBehaviour
         playerState.torso = 100; 
 
         //bleeding
-        playerState.headBleed = false;
-        playerState.rightHandBleed = false;
-        playerState.leftHandBleed = false;
-        playerState.rightLegBleed = false;
-        playerState.leftLegBleed = false;
-        playerState.torsoBleed = false;
+        playerState.headBleed = 0;
+        playerState.rightHandBleed = 0;
+        playerState.leftHandBleed = 0;
+        playerState.rightLegBleed = 0;
+        playerState.leftLegBleed = 0;
+        playerState.torsoBleed = 0;
 
         //afflictions ----------------
         playerState.concusion = false;
+    }
+    public void resetEquipment()
+    {
+        rightHand = ScriptableItemDatabase.Instance.items[0];
+        leftHand = ScriptableItemDatabase.Instance.items[0];
+        head = ScriptableItemDatabase.Instance.items[0];
+        chest = ScriptableItemDatabase.Instance.items[0];
+        backpack = ScriptableItemDatabase.Instance.items[0];
 }
 }

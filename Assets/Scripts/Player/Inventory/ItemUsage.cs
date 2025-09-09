@@ -87,7 +87,7 @@ public class ItemUsage : MonoBehaviour
         {
             if (slot == equipmentSlot.none)
             {
-                if(stats.equipWeapon(item.id, item.itemViewModel))
+                if(stats.equipWeapon(item, item.itemViewModel))
                 {
                     return true;
                 }

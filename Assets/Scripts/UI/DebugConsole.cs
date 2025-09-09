@@ -17,8 +17,13 @@ public class DebugConsole : MonoBehaviour
 
     public TMP_InputField commandLine;
     public TextMeshProUGUI commandLogs;
+    private GameObject player;
+    private PlayerStats playerStats;
+
     private void Awake()
     {
+        player = GameObject.Find("Player");
+        playerStats = player.GetComponent<PlayerStats>();
         if (instance != null)
         {
             Destroy(instance);
@@ -79,7 +84,7 @@ public class DebugConsole : MonoBehaviour
                      commandLogs.text;
                 break;
             case "kill":
-                GameObject.Find("Player").GetComponent<PlayerStats>().health = 0;
+                playerStats.health = 0;
                 break;
             case "lock":
                 UIManager.lockConsole = false;
@@ -102,6 +107,45 @@ public class DebugConsole : MonoBehaviour
                 }
                 
                 
+                break;
+            case "bleed":
+                if (Int32.TryParse(refinedText[2], out int resultTwo)) {
+                    if (refinedText[1] == "head")
+                    {
+                        playerStats.playerState.headBleed = resultTwo;
+                        commandLogs.text = "Added " + resultTwo + " amount of bleed to head" + "\n" + commandLogs.text;
+                    }
+                    else if (refinedText[1] == "rh")
+                    {
+                        playerStats.playerState.rightHandBleed = resultTwo;
+                        commandLogs.text = "Added " + resultTwo + " amount of bleed to right hand" + "\n" + commandLogs.text;
+                    }
+                    else if (refinedText[1] == "lh")
+                    {
+                        playerStats.playerState.leftHandBleed = resultTwo;
+                        commandLogs.text = "Added " + resultTwo + " amount of bleed to left hand" + "\n" + commandLogs.text;
+                    }
+                    else if (refinedText[1] == "rl")
+                    {
+                        playerStats.playerState.rightLegBleed = resultTwo;
+                        commandLogs.text = "Added " + resultTwo + " amount of bleed to right leg" + "\n" + commandLogs.text;
+                    }
+                    else if (refinedText[1] == "ll")
+                    {
+                        playerStats.playerState.leftLegBleed = resultTwo;
+                        commandLogs.text = "Added " + resultTwo + " amount of bleed to left leg" + "\n" + commandLogs.text;
+                    }
+                    else if (refinedText[1] == "torso")
+                    {
+                        playerStats.playerState.torsoBleed = resultTwo;
+                        commandLogs.text = "Added " + resultTwo + " amount of bleed to torso" + "\n" + commandLogs.text;
+                    }
+
+                }
+                else
+                {
+                    commandLogs.text = "Incorrect command" + "\n" + commandLogs.text;
+                }
                 break;
             default:
                 commandLogs.text = "Incorrect command: " + command + "\n" + commandLogs.text;
