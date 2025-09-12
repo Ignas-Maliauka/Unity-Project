@@ -57,16 +57,9 @@ public class TerrainChunk
         meshCollider = meshObject.AddComponent<MeshCollider>();
         meshRenderer.material = material;
         meshObject.layer = 7;
-        meshObject.isStatic = true;
-
-        
-
-
-
 
         meshObject.transform.position = new Vector3(position.x, 0, position.y);
         meshObject.transform.parent = parent;
-        SetVisible(false);
 
         lodMeshes = new LODMesh[detailLevels.Length];
         for (int i = 0; i < detailLevels.Length; i++)
@@ -79,7 +72,7 @@ public class TerrainChunk
             }
         }
 
-        
+
         maxViewDst = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
 
     }
@@ -129,60 +122,58 @@ public class TerrainChunk
     {
         if (heightMapReceived)
         {
-            float viewerDstFromNearestEdge = Mathf.Sqrt(bounds.SqrDistance(viewerPosition));
+            //float viewerDstFromNearestEdge = Mathf.Sqrt(bounds.SqrDistance(viewerPosition));
 
-            bool wasVisible = IsVisible();
-            bool visible = viewerDstFromNearestEdge <= maxViewDst;
+            //bool wasVisible = IsVisible();
+            //bool visible = viewerDstFromNearestEdge <= maxViewDst;
 
-            if (visible)
+            //if (visible)
+            //{
+            int lodIndex = 0;
+
+            //for (int i = 0; i < detailLevels.Length - 1; i++)
+            //{
+            //    if (viewerDstFromNearestEdge > detailLevels[i].visibleDistanceThreshold)
+            //    {
+            //        lodIndex = i + 1;
+            //    }
+            //    else
+            //    {
+            //        break;
+            //    }
+            //}
+            //if (lodIndex != previousLODIndex)
+            //{
+            //            LODMesh lodMesh = lodMeshes[lodIndex];
+            //
+            LODMesh lodMesh = lodMeshes[lodIndex];
+
+            if (lodMesh.hasMesh)
             {
-                int lodIndex = 0;
-
-                for (int i = 0; i < detailLevels.Length - 1; i++)
-                {
-                    if (viewerDstFromNearestEdge > detailLevels[i].visibleDistanceThreshold)
-                    {
-                        lodIndex = i + 1;
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
-                if (lodIndex != previousLODIndex)
-                {
-                    LODMesh lodMesh = lodMeshes[lodIndex];
-                    
-                    if (lodMesh.hasMesh)
-                    {
-                        previousLODIndex = lodIndex;
-                        meshFilter.mesh = lodMesh.mesh;
-                    }
-                    else if (!lodMesh.hasRequestedMesh)
-                    {
-                        if (lodIndex == 0)
-                        {
-                            //Debug.LogWarning("creating MEsh");
-                            lodMesh.RequestMesh(heightMap, meshSettings, CreateObjects, true);//, LoadNavMesh
-                        }
-                        //lodMesh.RequestMesh(heightMap, meshSettings);//, LoadNavMesh
-                    }
-                }
-
-
+                previousLODIndex = lodIndex;
+                meshFilter.mesh = lodMesh.mesh;
             }
-
-            if (wasVisible != visible)
+            else if (!lodMesh.hasRequestedMesh)
             {
+                lodMesh.RequestMesh(heightMap, meshSettings);
 
-                SetVisible(visible);
-                if (onVisibilityChanged != null)
-                {
-                    onVisibilityChanged(this, visible);
-                }
             }
         }
-    }
+
+
+    //}
+
+    //if (wasVisible != visible)
+    //{
+
+    //    SetVisible(visible);
+    //    if (onVisibilityChanged != null)
+    //    {
+    //        onVisibilityChanged(this, visible);
+    //    }
+    //}
+}
+
 
     public void updateCollisionMesh()
     {
@@ -229,8 +220,6 @@ class LODMesh
     public bool hasMesh;
     int lod;
     public event System.Action updateCallback;
-    public bool mainMesh = false;
-    private Action CreateObjects;
     public LODMesh(int lod)
     {
         this.lod = lod;
@@ -238,29 +227,13 @@ class LODMesh
 
     void OnMeshDataReceived(object meshDataObject)
     {
-
-        if (mainMesh) { CreateObjects(); 
-            mainMesh = false;
-        }
-        
         mesh = ((MeshData)meshDataObject).createMesh();
         hasMesh = true;
         updateCallback();
-
-        
-
     }
 
-    public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings, Action CreateObjects = null, bool mainLOD = false)
+    public void RequestMesh(HeightMap heightMap, MeshSettings meshSettings)
     {
-        
-        
-        if (mainLOD)
-        {
-            mainMesh = true;
-            this.CreateObjects = CreateObjects;
-        //BakeNavMesh = loadNavMesh;
-        }
         hasRequestedMesh = true;
         ThreadedDataRequester.requestData(() => MeshGenerator.generateTerrainMesh(heightMap.values, meshSettings, lod), OnMeshDataReceived);
     }

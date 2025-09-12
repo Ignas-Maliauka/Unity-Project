@@ -122,12 +122,12 @@ public class TerrainGenerator : MonoBehaviour
             {
                 Vector2 viewedChunkCoord = new Vector2(xOffset, yOffset);
 
-                    TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord, heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial, spawnPrefabsSettings);
-                    terrainChunkDictionary.Add(viewedChunkCoord, newChunk);
-                    newChunk.onVisibilityChanged += onVisibilityChanged;
-                    newChunk.Load();
+                TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord, heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial, spawnPrefabsSettings);
+                terrainChunkDictionary.Add(viewedChunkCoord, newChunk);
+                //newChunk.onVisibilityChanged += onVisibilityChanged;
+                newChunk.Load();
 
-                
+
 
             }
         }
