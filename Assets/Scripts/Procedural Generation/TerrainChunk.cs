@@ -97,7 +97,7 @@ public class TerrainChunk
     {
         //Debug.LogWarning("FROM LOD MESH" + meshObject.name);
 
-        meshObject.AddComponent<SpawnPrefabsOnTerrain>().settings = spawnPrefabsSettings;
+        //meshObject.AddComponent<SpawnPrefabsOnTerrain>().settings = spawnPrefabsSettings;
         //meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
 
     }

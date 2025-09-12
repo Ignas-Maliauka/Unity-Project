@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 [CreateAssetMenu()]
-public class HeightMapSettings : UpdatableData
+public class HeightMapSettings : ScriptableObject
 {
     public NoiseSettings noiseSettings;
 
@@ -27,12 +27,4 @@ public class HeightMapSettings : UpdatableData
             return heightMultiplier * heightCurve.Evaluate(1);
         }
     }
-#if UNITY_EDITOR
-    protected override void OnValidate()
-    {
-        noiseSettings.validateValues();
-        base.OnValidate();
-    }
-
-#endif
 }

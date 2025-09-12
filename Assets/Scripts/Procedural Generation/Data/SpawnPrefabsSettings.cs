@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 [CreateAssetMenu()]
-public class SpawnPrefabsSettings : UpdatableData
+public class SpawnPrefabsSettings : ScriptableObject
 {
     public LayerMask mask;
     public float radius = 10;
