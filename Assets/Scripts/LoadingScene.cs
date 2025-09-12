@@ -8,23 +8,22 @@ public class LoadingScene : MonoBehaviour
     [SerializeField] private GameObject loadingScreen;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private Slider loadingSlider;
-    
+    private AsyncOperation loadOperation;
+
     public void LoadLevelButton(string levelToLoad)
     {
-        mainMenu.SetActive(false);
-        loadingScreen.SetActive(true);
-
         //run async operation
-        StartCoroutine(LoadLevelAsync(levelToLoad));
+        //loadOperation = SceneManager.LoadSceneAsync(levelToLoad, LoadSceneMode.Additive);
+        //loadOperation.allowSceneActivation = false;
+        SceneManager.LoadScene(1);
+
     }
-    IEnumerator LoadLevelAsync (string levelToLoad)
+    private void loadScene()
+
     {
-        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(levelToLoad);
-        while (!loadOperation.isDone)
-        {
-            float progress = Mathf.Clamp01(loadOperation.progress / 0.9f);
-            yield return null;
-        }
+        loadOperation.allowSceneActivation = true;
+        SceneManager.UnloadSceneAsync("Main Menu");
+        //SceneManager.SetActiveScene(SceneManager.GetSceneByName("Main Game"));
     }
-    
+
 }

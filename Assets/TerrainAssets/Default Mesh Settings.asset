@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Default Mesh Settings
   m_EditorClassIdentifier: 
   autoUpdate: 1
-  fixedNumberOfChunksSquared: 3
+  fixedNumberOfChunksSquared: 4
   meshScale: 1
   chunkSizeIndex: 5
   flatshadedChunkSizeIndex: 2

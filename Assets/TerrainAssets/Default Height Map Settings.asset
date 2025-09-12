@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   autoUpdate: 1
   noiseSettings:
-    scale: 100
+    scale: 200
     octaves: 4
     persistance: 0.5
     lacunarity: 1
@@ -22,7 +22,7 @@ MonoBehaviour:
     offset: {x: 0, y: 0}
     normalizeMode: 1
   useFalloffMap: 0
-  heightMultiplier: 50
+  heightMultiplier: 100
   heightCurve:
     serializedVersion: 2
     m_Curve:

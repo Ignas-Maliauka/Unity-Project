@@ -130,6 +130,7 @@ public class UIManager : MonoBehaviour
     //!!!
     public void escapeMenu()
     {
+        AllUIOff();
         if (PausePanel.IsActive())
         {
             PausePanel.gameObject.SetActive(false);

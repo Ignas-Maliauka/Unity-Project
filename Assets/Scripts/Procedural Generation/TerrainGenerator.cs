@@ -69,10 +69,6 @@ public class TerrainGenerator : MonoBehaviour
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            LoadNavMesh(true);
-        }
         //viewerPosition = new Vector2(viewer.position.x, viewer.position.z);
 
         //if (viewerPosition != viewerPostitionOld)
