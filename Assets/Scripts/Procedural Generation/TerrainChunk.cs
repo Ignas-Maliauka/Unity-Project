@@ -8,7 +8,7 @@ public class TerrainChunk
     const float colliderGenerationDistanceThreshold = 5000;
     public event System.Action<TerrainChunk, bool> onVisibilityChanged;
     public Vector2 coord;
-
+    public static int generatedChunkCount = 0;
 
     //private GameObject navMeshObject;
     //private NavMeshSurface surface;
@@ -62,15 +62,18 @@ public class TerrainChunk
         meshObject.transform.parent = parent;
 
         lodMeshes = new LODMesh[detailLevels.Length];
-        for (int i = 0; i < detailLevels.Length; i++)
-        {
-            lodMeshes[i] = new LODMesh(detailLevels[i].lod);
-            lodMeshes[i].updateCallback += UpdateTerrainChunk;
-            if (i == colliderLODIndex)
-            {
-                lodMeshes[i].updateCallback += updateCollisionMesh;
-            }
-        }
+            lodMeshes[0] = new LODMesh(detailLevels[0].lod);
+        lodMeshes[0].updateCallback += UpdateTerrainChunk;
+        //lodMeshes[0].updateCallback += updateCollisionMesh;
+        //for (int i = 0; i < detailLevels.Length; i++)
+        //{
+        //    lodMeshes[i] = new LODMesh(detailLevels[i].lod);
+        //    lodMeshes[i].updateCallback += UpdateTerrainChunk;
+        //    if (i == colliderLODIndex)
+        //    {
+        //        lodMeshes[i].updateCallback += updateCollisionMesh;
+        //    }
+        //}
 
 
         maxViewDst = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
@@ -152,11 +155,11 @@ public class TerrainChunk
             {
                 previousLODIndex = lodIndex;
                 meshFilter.mesh = lodMesh.mesh;
+                updateCollisionMesh();
             }
             else if (!lodMesh.hasRequestedMesh)
             {
                 lodMesh.RequestMesh(heightMap, meshSettings);
-
             }
         }
 
@@ -185,6 +188,8 @@ public class TerrainChunk
             {
                 if (!lodMeshes[colliderLODIndex].hasRequestedMesh)
                 {
+                    Debug.Log("Possible rerequest of mesh?");
+
                     lodMeshes[colliderLODIndex].RequestMesh(heightMap, meshSettings);
                 }
             }
@@ -195,11 +200,17 @@ public class TerrainChunk
                 {
                     meshCollider.sharedMesh = lodMeshes[colliderLODIndex].mesh;
                     hasSetCollider = true;
+                    chunkDoneGenerating();
                 }
             }
         }
     }
+    private void chunkDoneGenerating()
+    {
+        generatedChunkCount++;
+        TerrainGenerator.checkIfAllGenerated();
 
+    }
     public void SetVisible(bool visible)
     {
         meshObject.SetActive(visible);

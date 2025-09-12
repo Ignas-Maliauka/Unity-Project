@@ -17,6 +17,7 @@ public class TerrainGenerator : MonoBehaviour
     public SpawnPrefabsSettings spawnPrefabsSettings;
 
     private int fixedSizeTerrain;
+    private static int expectedTerrainAmount;
     public lodInfo[] detailLevels;
 
     public Transform viewer;
@@ -27,7 +28,13 @@ public class TerrainGenerator : MonoBehaviour
 
     Dictionary<Vector2, TerrainChunk> terrainChunkDictionary = new Dictionary<Vector2, TerrainChunk>();
 
-
+    public static void checkIfAllGenerated()
+    {
+        if(TerrainChunk.generatedChunkCount == expectedTerrainAmount)
+        {
+            Debug.Log("All Terrain chunks are done generating");
+        }
+    }
 
     private static NavMeshSurface surface;
 
@@ -39,7 +46,9 @@ public class TerrainGenerator : MonoBehaviour
     //}
     private void Start()
     {
+        TerrainChunk.generatedChunkCount = 0;
         fixedSizeTerrain = meshSettings.amountOfChunksExcludingMiddle;
+        expectedTerrainAmount = 1 + fixedSizeTerrain * fixedSizeTerrain + fixedSizeTerrain * 4;
         textureSettings.ApplyToMaterial(mapMaterial);
         textureSettings.updateMeshHeights(mapMaterial, heightMapSettings.minHeight, heightMapSettings.maxHeight);
 
