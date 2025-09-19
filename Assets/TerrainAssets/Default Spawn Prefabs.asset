@@ -12,13 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebdc2ad31341b2146a7b6b54a16c70c0, type: 3}
   m_Name: Default Spawn Prefabs
   m_EditorClassIdentifier: 
-  autoUpdate: 0
   mask:
     serializedVersion: 2
     m_Bits: 128
-  radius: 10
-  regionSize: {x: 170, y: 170}
-  rejectionSamples: 30
+  radius: 5
+  rejectionSamples: 5
   prefabs:
   - {fileID: 1746016439902434928, guid: 3a4bd13927058dc4a8800d3f27525d60, type: 3}
   - {fileID: 3732614555544620774, guid: 7c9f9b58ffd56954f8334e0265e77a96, type: 3}

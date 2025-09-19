@@ -27,12 +27,13 @@ public class TerrainGenerator : MonoBehaviour
     int chunksVisibleInViewDistance;
 
     Dictionary<Vector2, TerrainChunk> terrainChunkDictionary = new Dictionary<Vector2, TerrainChunk>();
-
+    private static SpawnPrefabsOnTerrain prefabSpawner;
     public static void checkIfAllGenerated()
     {
         if(TerrainChunk.generatedChunkCount == expectedTerrainAmount)
         {
             Debug.Log("All Terrain chunks are done generating");
+            prefabSpawner.CreateObjects();
         }
     }
 
@@ -51,7 +52,7 @@ public class TerrainGenerator : MonoBehaviour
         expectedTerrainAmount = 1 + fixedSizeTerrain * fixedSizeTerrain + fixedSizeTerrain * 4;
         textureSettings.ApplyToMaterial(mapMaterial);
         textureSettings.updateMeshHeights(mapMaterial, heightMapSettings.minHeight, heightMapSettings.maxHeight);
-
+        prefabSpawner = gameObject.GetComponent<SpawnPrefabsOnTerrain>();
 
         float maxViewDistance = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
         chunksVisibleInViewDistance = Mathf.RoundToInt(maxViewDistance / meshSettings.meshWorldSize);
@@ -131,7 +132,7 @@ public class TerrainGenerator : MonoBehaviour
             {
                 Vector2 viewedChunkCoord = new Vector2(xOffset, yOffset);
 
-                TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord, heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial, spawnPrefabsSettings);
+                TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord, heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial);
                 terrainChunkDictionary.Add(viewedChunkCoord, newChunk);
                 //newChunk.onVisibilityChanged += onVisibilityChanged;
                 newChunk.Load();

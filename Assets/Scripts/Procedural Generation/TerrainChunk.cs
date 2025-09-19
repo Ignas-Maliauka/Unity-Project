@@ -34,8 +34,7 @@ public class TerrainChunk
     HeightMapSettings heightMapSettings;
     MeshSettings meshSettings;
     Transform viewer;
-    SpawnPrefabsSettings spawnPrefabsSettings;
-    public TerrainChunk(Vector2 coord, HeightMapSettings heightMapSettings, MeshSettings meshSettings, lodInfo[] detailLevels, int colliderLODIndex, Transform parent, Transform viewer, Material material, SpawnPrefabsSettings spawnPrefabsSettings)
+    public TerrainChunk(Vector2 coord, HeightMapSettings heightMapSettings, MeshSettings meshSettings, lodInfo[] detailLevels, int colliderLODIndex, Transform parent, Transform viewer, Material material)
     {
 
         this.coord = coord;
@@ -44,7 +43,6 @@ public class TerrainChunk
         this.heightMapSettings = heightMapSettings;
         this.meshSettings = meshSettings;
         this.viewer = viewer;
-        this.spawnPrefabsSettings = spawnPrefabsSettings;
 
         sampleCentre = coord * meshSettings.meshWorldSize / meshSettings.meshScale;
         Vector2 position = coord * meshSettings.meshWorldSize;

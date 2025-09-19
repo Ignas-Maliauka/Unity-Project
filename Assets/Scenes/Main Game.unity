@@ -5231,16 +5231,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5405fb6ece1e0b94982d9579cfa4cedf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  textureRender: {fileID: 1564227133}
-  meshFilter: {fileID: 1988179076}
-  meshRenderer: {fileID: 1988179075}
-  drawMode: 1
-  meshSettings: {fileID: 11400000, guid: 72a1854dcca8bf44d9ec5e919b68196c, type: 2}
-  heightMapSettings: {fileID: 11400000, guid: 4ad4df28f4c7bdd44a848ee266cfeeb3, type: 2}
-  textureData: {fileID: 11400000, guid: 07d2cc35430b9c34a972f804b33bacf6, type: 2}
-  terrainMaterial: {fileID: 2100000, guid: a7e971ceb992aaa4087f0f4901755378, type: 2}
-  editorPreviewLOD: 0
-  autoUpdate: 1
 --- !u!4 &790645474
 Transform:
   m_ObjectHideFlags: 0
@@ -5511,6 +5501,7 @@ GameObject:
   - component: {fileID: 830313361}
   - component: {fileID: 830313362}
   - component: {fileID: 830313363}
+  - component: {fileID: 830313364}
   m_Layer: 0
   m_Name: MapGenerator
   m_TagString: Untagged
@@ -5567,6 +5558,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a6c1a10a52998e4397df054837fac04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &830313364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 830313358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ca96e9b539031a46a36f13b0e48dfb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settings: {fileID: 11400000, guid: 6a74843cf8aa1454f81cba104691f7da, type: 2}
+  meshSettings: {fileID: 11400000, guid: 72a1854dcca8bf44d9ec5e919b68196c, type: 2}
 --- !u!1 &862034516
 GameObject:
   m_ObjectHideFlags: 0
