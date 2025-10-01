@@ -23,7 +23,7 @@ public class PlayerInput : MonoBehaviour
     {
         controller = GetComponent<PlayerController>();
         playerStats = GetComponent<PlayerStats>();
-        interactible = GetComponent<UseLine>();
+        interactible = Camera.main.GetComponentInChildren<UseLine>();
     }
 
     public void placementLock()

@@ -46,7 +46,7 @@ public class UseLine : MonoBehaviour
     {
         if (other.gameObject.tag == "Item")
         {
-            //Debug.Log("useLine entered a trigger");
+            //Debug.Log("useLine stayed a trigger");
             somethingIS = true;
             itemId =other.gameObject.GetComponent<Id>().item;
             item = other.gameObject;
@@ -56,6 +56,8 @@ public class UseLine : MonoBehaviour
     {
         if (other.gameObject.tag == "Item")
         {
+            //Debug.Log("useLine left a trigger");
+
             somethingIS = false;
             itemId = null;
             item = other.gameObject;
@@ -66,6 +68,8 @@ public class UseLine : MonoBehaviour
     {
         if (other.gameObject.tag == "Item")
         {
+            //Debug.Log("useLine entered a trigger");
+
             other.gameObject.GetComponent<Outline>().enabled = true;
         }
     }

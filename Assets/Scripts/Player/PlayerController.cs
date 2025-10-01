@@ -44,8 +44,6 @@ public class PlayerController : MonoBehaviour
     }
     void Update()
     {
-        //Debug.Log(rigidBody.velocity.magnitude);
-
 
         //ground handling
         onGround = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, groundLayerMask);
@@ -105,17 +103,27 @@ public class PlayerController : MonoBehaviour
 
         verticalMov = Input.GetAxisRaw("Vertical");
         horizontalMov = Input.GetAxisRaw("Horizontal");
+        Vector3 camForward = Camera.main.transform.forward;
+        Vector3 camRight = Camera.main.transform.right;
+
+        camForward.y = 0f;
+        camRight.y = 0f;
+
+        camForward.Normalize();
+        camRight.Normalize();
+        Vector3 moveDir = (camForward * verticalMov + camRight * horizontalMov).normalized;
+        Debug.Log(moveDir);
 
         if (onGround)
         {
-            if (!movementLocked) { rigidBody.AddRelativeForce(new Vector3(horizontalMov, 0, verticalMov).normalized * speedf * acceleration, ForceMode.Force); }
+            if (!movementLocked) { rigidBody.AddForce(moveDir * speedf * acceleration, ForceMode.Force); }
             
             gravity = 10;
         }
         else if (!onGround)
         {
-            if (!movementLocked) { rigidBody.AddRelativeForce(new Vector3(horizontalMov, 0, verticalMov).normalized * speedf * acceleration * airForce, ForceMode.Force); }
-            rigidBody.AddRelativeForce(Vector3.down.normalized * gravity);
+            if (!movementLocked) { rigidBody.AddForce(moveDir * speedf * acceleration * airForce, ForceMode.Force); }
+            rigidBody.AddForce(Vector3.down.normalized * gravity);
             gravity += Time.deltaTime * 10;
 
         }

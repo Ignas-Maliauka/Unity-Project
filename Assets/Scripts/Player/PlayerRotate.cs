@@ -8,13 +8,15 @@ public class PlayerRotate : MonoBehaviour
     {
 
         mainCamera = Camera.main;
-    }
+        Cursor.lockState = CursorLockMode.Locked;
 
+    }
     private void Update()
     {
         // Rotate the player towards the camera every frame
+
         RotatePlayerTowardsCamera();
-        Cursor.lockState = CursorLockMode.Locked;
+
     }
 
     private void RotatePlayerTowardsCamera()

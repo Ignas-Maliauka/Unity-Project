@@ -162,7 +162,11 @@ public class DebugConsole : MonoBehaviour
     private void OnDisable()
     {
         commandLine.text = "";
-        EventSystem.current.SetSelectedGameObject(null);
+        if(EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+
+        }
     }
 }
 
