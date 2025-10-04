@@ -112,7 +112,6 @@ public class PlayerController : MonoBehaviour
         camForward.Normalize();
         camRight.Normalize();
         Vector3 moveDir = (camForward * verticalMov + camRight * horizontalMov).normalized;
-        Debug.Log(moveDir);
 
         if (onGround)
         {

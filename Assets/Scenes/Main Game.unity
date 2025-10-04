@@ -5383,6 +5383,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   settings: {fileID: 11400000, guid: 6a74843cf8aa1454f81cba104691f7da, type: 2}
   meshSettings: {fileID: 11400000, guid: 72a1854dcca8bf44d9ec5e919b68196c, type: 2}
+  randmoValue: 0.407
 --- !u!1 &862034516
 GameObject:
   m_ObjectHideFlags: 0

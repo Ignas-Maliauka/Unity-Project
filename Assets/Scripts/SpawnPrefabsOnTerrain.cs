@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class SpawnPrefabsOnTerrain : MonoBehaviour
@@ -6,14 +7,16 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
     private float chunkSize;
     public SpawnPrefabsSettings settings;
     public MeshSettings meshSettings;
-    List<Vector3> points = new List<Vector3>();
+    [RangeAttribute (0, 1)]
+    public float randmoValue;
+    List<GeneratedPointPrefabs> points;
     Vector3 coords;
     private Vector2 regionSize;
     void Start()
     {
         chunkSize = 170 + meshSettings.amountOfChunksExcludingMiddle * 340;
         regionSize = new Vector2(chunkSize, chunkSize);
-        points = ProceduralObjectGeneration.GeneratePoints(settings.radius, regionSize, settings.rejectionSamples);
+        points = ProceduralObjectGeneration.GeneratePoints(regionSize, settings.prefabsAndProperties, settings.rejectionSamples);
 
 
 
@@ -21,7 +24,7 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
 
     public void CreateObjects()
     {
-        foreach (Vector3 point in points)
+        foreach (GeneratedPointPrefabs point in points)
         {
             //    coords = new Vector3(transform.position.x + point.x - chunkSize / 2, transform.position.y + point.y + 100, transform.position.z + point.z - chunkSize / 2);
             //    //Instantiate(cube, coords, transform.rotation);
@@ -36,16 +39,16 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
     }
     private void OnValidate()
     {
-        points = ProceduralObjectGeneration.GeneratePoints(settings.radius, regionSize, settings.rejectionSamples);
+        points = ProceduralObjectGeneration.GeneratePoints(regionSize, settings.prefabsAndProperties, settings.rejectionSamples);
     }
     private void OnDrawGizmos()
     {
         if (points != null)
         {
-            foreach (Vector3 point in points)
+            foreach (GeneratedPointPrefabs point in points)
             {
-                coords = new Vector3(point.x - chunkSize / 2, point.y + 150, point.z - chunkSize / 2);
-                Gizmos.DrawSphere(coords, 1f);
+                coords = new Vector3(point.point.x - chunkSize / 2, 150, point.point.y - chunkSize / 2);
+                Gizmos.DrawSphere(coords, point.radius / 2);
             }
         }
     }
