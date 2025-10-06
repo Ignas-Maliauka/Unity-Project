@@ -9,55 +9,79 @@ public static class ProceduralObjectGeneration
     {
         List<GeneratedPointPrefabs> points = new List<GeneratedPointPrefabs>();
         List<Vector2> spawnPoints = new List<Vector2>();
+        List<PrefabsAndProperties> spawnObjects = new List<PrefabsAndProperties>();
         prefabs = prefabs.OrderByDescending(p => p.prefabRadius).ToList();
 
-        spawnPoints.Add(sampleRegionSize / 2);
-        for (int i = 0; i < prefabs.Count; i++) {
-            PrefabsAndProperties prefab = prefabs[i];
-            float radius = prefab.prefabRadius;
-            int maxObjects = prefab.preferedAmount;
-            for(int k = 0; k < points.Count; k++)
-            {
-                spawnPoints.Add(points[k].point);
-            }
-            while (spawnPoints.Count > 0)
-            {
-                if(maxObjects == 0) { break; }
-                int spawnIndex = Random.Range(0, spawnPoints.Count);
-                Vector2 spawnCentre = spawnPoints[spawnIndex];
-                bool candidateAccepted = false;
-                for (int j = 0; j < numSamplesBeforeRejection; j++)
-                {
-                    float angle = Random.value * Mathf.PI * 2;
-                    Vector2 dir = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
-                    Vector2 candidateDist = spawnCentre + dir * Random.Range(radius, 2 * radius);
-
-                    GeneratedPointPrefabs candidate;
-                    candidate.radius = radius;
-                    candidate.prefab = prefab.prefab;
-                    candidate.point = candidateDist;
-                    candidate.weight = prefab.influenceWeight;
-                    if (IsValid(candidate, sampleRegionSize, radius, points))
-                    {
-                        maxObjects--;
-                        points.Add(candidate);
-                        spawnPoints.Add(candidate.point);
-                        //grid[(int)(candidate.x / cellSize), (int)(candidate.y / cellSize)] = points.Count;
-                        candidateAccepted = true;
-                        break;
-                    }
-                }
-                if (!candidateAccepted)
-                {
-                    spawnPoints.RemoveAt(spawnIndex);
-                }
-            }
-        }
-        for(int j = 0;j < points.Count; j++)
+        int initialSeeds = 5;
+        for (int i = 0; i < initialSeeds; i++)
         {
-            Debug.Log(points[j].prefab);
-
+            Vector2 seed = new Vector2(Random.value * sampleRegionSize.x, Random.value * sampleRegionSize.y);
+            spawnPoints.Add(seed);
+            spawnObjects.Add(prefabs[Random.Range(0, prefabs.Count)]);
         }
+        while (spawnPoints.Count > 0)
+        {
+            int spawnIndex = Random.Range(0, spawnPoints.Count);
+            Vector2 spawnCentre = spawnPoints[spawnIndex];
+            PrefabsAndProperties prefab;
+   
+                if (spawnObjects[spawnIndex].influenceWeight > Random.value)
+                {
+                    prefab = spawnObjects[spawnIndex];
+                }
+                else
+                {
+                    prefab = prefabs[Random.Range(0, prefabs.Count)];
+                }
+            
+
+
+            float radius = prefab.prefabRadius;
+
+            if (prefab.preferedAmount == 0) { break; }
+
+            bool candidateAccepted = false;
+            for (int j = 0; j < numSamplesBeforeRejection; j++)
+            {
+                float angle = Random.value * Mathf.PI * 2;
+                Vector2 dir = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+                float clusterBias = spawnObjects[spawnIndex].influenceWeight;
+                Vector2 candidateDist;
+                if (Random.value < clusterBias)
+                {
+                    // generate candidate closer
+                    candidateDist = spawnCentre + dir * Random.Range(radius, radius * 2);
+                }
+                else
+                {
+                    // generate farther
+                    candidateDist = spawnCentre + dir * Random.Range(radius * 1.5f, radius * 2.5f);
+                }
+
+                GeneratedPointPrefabs candidate;
+                candidate.radius = radius;
+                candidate.prefab = prefab.prefab;
+                candidate.point = candidateDist;
+                candidate.weight = prefab.influenceWeight;
+                if (IsValid(candidate, sampleRegionSize, radius, points))
+                {
+                    prefab.preferedAmount--;
+                    points.Add(candidate);
+                    spawnPoints.Add(candidate.point);
+                    spawnObjects.Add(prefab);
+                    candidateAccepted = true;
+                    break;
+                }
+            }
+            if (!candidateAccepted)
+            {
+                spawnPoints.RemoveAt(spawnIndex);
+                spawnObjects.RemoveAt(spawnIndex);
+
+            }
+        }
+
+
         return points;
     }
     private static bool IsValid(GeneratedPointPrefabs candidate, Vector2 sampleRegionSize, float radius, List<GeneratedPointPrefabs> points)
@@ -70,23 +94,21 @@ public static class ProceduralObjectGeneration
         for (int i = 0; i < points.Count; i++)
         {
             float sqrDistance = (candidate.point - points[i].point).sqrMagnitude;
-            if (sqrDistance < radius * points[i].radius)
+            float minDist = radius + points[i].radius;
+
+            if (sqrDistance < minDist * minDist)
             {
                 return false;
             }
-            float totalWeight = 0.5f;
-            if (candidate.prefab == points[i].prefab) { totalWeight -= points[i].weight; }
-            if (Random.value < totalWeight)
-            {
-                return false;
-            }
+
         }
 
         return true;
     }
 }
 
-public struct GeneratedPointPrefabs {
+public struct GeneratedPointPrefabs
+{
     public Vector2 point;
     public GameObject prefab;
     public float radius;

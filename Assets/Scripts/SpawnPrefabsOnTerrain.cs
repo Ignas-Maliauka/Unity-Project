@@ -48,7 +48,7 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
             foreach (GeneratedPointPrefabs point in points)
             {
                 coords = new Vector3(point.point.x - chunkSize / 2, 150, point.point.y - chunkSize / 2);
-                Gizmos.DrawSphere(coords, point.radius / 2);
+                Gizmos.DrawSphere(coords, point.radius);
             }
         }
     }

@@ -15,23 +15,28 @@ MonoBehaviour:
   mask:
     serializedVersion: 2
     m_Bits: 128
-  rejectionSamples: 30
+  rejectionSamples: 1000
   prefabs:
   - {fileID: 1746016439902434928, guid: 3a4bd13927058dc4a8800d3f27525d60, type: 3}
   - {fileID: 3732614555544620774, guid: 7c9f9b58ffd56954f8334e0265e77a96, type: 3}
   prefabsAndProperties:
   - name: Rock
     prefab: {fileID: 3732614555544620774, guid: 7c9f9b58ffd56954f8334e0265e77a96, type: 3}
-    prefabRadius: 15
+    prefabRadius: 10
     preferedAmount: 2
-    influenceWeight: 1
+    influenceWeight: 0
   - name: Tree
     prefab: {fileID: 1746016439902434928, guid: 3a4bd13927058dc4a8800d3f27525d60, type: 3}
     prefabRadius: 5
     preferedAmount: -1
-    influenceWeight: 0.313
+    influenceWeight: 0
   - name: GrassMaybe
     prefab: {fileID: 0}
     prefabRadius: 2
     preferedAmount: -1
-    influenceWeight: 1
+    influenceWeight: 0
+  - name: Noting
+    prefab: {fileID: 0}
+    prefabRadius: 7
+    preferedAmount: -1
+    influenceWeight: 0
