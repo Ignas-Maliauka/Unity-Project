@@ -28,15 +28,28 @@ public class TerrainGenerator : MonoBehaviour
 
     Dictionary<Vector2, TerrainChunk> terrainChunkDictionary = new Dictionary<Vector2, TerrainChunk>();
     private static SpawnPrefabsOnTerrain prefabSpawner;
+    static Vector2[] test;
     public static void checkIfAllGenerated()
     {
         if(TerrainChunk.generatedChunkCount == expectedTerrainAmount)
         {
             Debug.Log("All Terrain chunks are done generating");
-            prefabSpawner.CreateObjects();
+            //prefabSpawner.CreateObjects();
+            test = BiomeNoise.generateBiomeNoise(510, 10);
+           
         }
     }
-
+    private void OnDrawGizmos()
+    {
+        if (test != null)
+        {
+            foreach (Vector2 point in test)
+            {
+                Vector3 coords = new Vector3(point.x - (170 + meshSettings.amountOfChunksExcludingMiddle * 340 /2), 150, point.y - (170 + meshSettings.amountOfChunksExcludingMiddle * 340 /2 ));
+                Gizmos.DrawCube(coords, Vector3.one * 10);
+            }
+        }
+    }
     private static NavMeshSurface surface;
 
     List<TerrainChunk> visibleTerrainChunks = new List<TerrainChunk>();

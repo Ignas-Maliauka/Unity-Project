@@ -16,8 +16,7 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
     {
         chunkSize = 170 + meshSettings.amountOfChunksExcludingMiddle * 340;
         regionSize = new Vector2(chunkSize, chunkSize);
-        points = ProceduralObjectGeneration.GeneratePoints(regionSize, settings.prefabsAndProperties, settings.rejectionSamples);
-
+        //points = ProceduralObjectGeneration.GeneratePoints(regionSize, settings.prefabsAndProperties, settings.rejectionSamples);
 
 
     }
@@ -39,17 +38,17 @@ public class SpawnPrefabsOnTerrain : MonoBehaviour
     }
     private void OnValidate()
     {
-        points = ProceduralObjectGeneration.GeneratePoints(regionSize, settings.prefabsAndProperties, settings.rejectionSamples);
+        //points = ProceduralObjectGeneration.GeneratePoints(regionSize, settings.prefabsAndProperties, settings.rejectionSamples);
     }
-    private void OnDrawGizmos()
-    {
-        if (points != null)
-        {
-            foreach (GeneratedPointPrefabs point in points)
-            {
-                coords = new Vector3(point.point.x - chunkSize / 2, 150, point.point.y - chunkSize / 2);
-                Gizmos.DrawSphere(coords, point.radius);
-            }
-        }
-    }
+    //private void OnDrawGizmos()
+    //{
+    //    if (points != null)
+    //    {
+    //        foreach (GeneratedPointPrefabs point in points)
+    //        {
+    //            coords = new Vector3(point.point.x - chunkSize / 2, 150, point.point.y - chunkSize / 2);
+    //            Gizmos.DrawSphere(coords, point.radius);
+    //        }
+    //    }
+    //}
 }
