@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.AI.Navigation;
@@ -102,7 +103,7 @@ public class TerrainGenerator : MonoBehaviour
                 TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord, heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial);
                 terrainChunkDictionary.Add(viewedChunkCoord, newChunk);
                 //newChunk.onVisibilityChanged += onVisibilityChanged;
-                newChunk.Load();
+                newChunk.Load(biomePoints);
 
 
 

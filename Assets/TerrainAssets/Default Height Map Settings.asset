@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c6b63de33ac4254e8fa53b5e9b2f8d8, type: 3}
   m_Name: Default Height Map Settings
   m_EditorClassIdentifier: 
-  autoUpdate: 1
   noiseSettings:
     scale: 200
     octaves: 4

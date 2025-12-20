@@ -95,9 +95,11 @@ public class TerrainChunk
         //meshObject.AddComponent<SpawnPrefabsOnTerrain>().chunkSize = meshSettings.meshWorldSize;
 
     }
-    public void Load()
+    public void Load(BiomePoints[] biomePoints)
     {
-        ThreadedDataRequester.requestData(() => HeightMapGenerator.generateHeightMap(meshSettings.numVertPerLine, meshSettings.numVertPerLine, heightMapSettings, sampleCentre), OnHeightMapReceived);
+        ThreadedDataRequester.requestData(() => 
+        HeightMapGenerator.generateHeightMap(meshSettings.numVertPerLine, meshSettings.numVertPerLine,
+        heightMapSettings, sampleCentre, biomePoints), OnHeightMapReceived);
     }
 
 

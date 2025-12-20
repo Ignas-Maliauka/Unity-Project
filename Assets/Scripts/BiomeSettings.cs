@@ -10,6 +10,7 @@ public class BiomeSettings : ScriptableObject
 public struct Biome
 {
     public string name;
+    public AnimationCurve curve;
     public float heightModification;
     public float spawningWeight;
 }

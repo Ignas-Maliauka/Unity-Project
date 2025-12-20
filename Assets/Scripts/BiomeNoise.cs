@@ -1,4 +1,4 @@
-using UnityEditor.TerrainTools;
+using System;
 using UnityEngine;
 
 public static class BiomeNoise 
@@ -21,26 +21,26 @@ public static class BiomeNoise
         Vector2[] results = new Vector2[biomeAmount];
         for (int i = 1; i <= biomeAmount; i++)
         {
-            float randomOffset = Random.Range(-biomePatternRandomness, biomePatternRandomness);
+            float randomOffset = UnityEngine.Random.Range(-biomePatternRandomness, biomePatternRandomness);
             float value = i * step + randomOffset;
             results[i - 1].x = value - chunkSize / 2;
         }
         for (int i = 0; i < results.Length; i++)
         {
-            int j = Random.Range(i, results.Length);
+            int j = UnityEngine.Random.Range(i, results.Length);
             float temp = results[i].x;
             results[i].x = results[j].x;
             results[j].x = temp;
         }
         for (int i = 1; i <= biomeAmount; i++)
         {
-            float randomOffset = Random.Range(-biomePatternRandomness, biomePatternRandomness);
+            float randomOffset = UnityEngine.Random.Range(-biomePatternRandomness, biomePatternRandomness);
             float value = i * step + randomOffset;
             results[i - 1].y = value - chunkSize / 2;
         }
         for (int i = 0; i < results.Length; i++)
         {
-            int j = Random.Range(i, results.Length);
+            int j = UnityEngine.Random.Range(i, results.Length);
             float temp = results[i].y;
             results[i].y = results[j].y;
             results[j].y = temp;
@@ -57,7 +57,7 @@ public static class BiomeNoise
         {
             total += biome.spawningWeight;
         }
-        float r = Random.Range(0f, total);
+        float r = UnityEngine.Random.Range(0f, total);
         float cumulative = 0f;
         for (int i = 0; i < biomes.Length; i++)
         {
@@ -78,6 +78,7 @@ public static class BiomeNoise
 //2) For each chunk, select a random point (e.g. x=14, y = 54) and decide on a biome. We'll call this a "biome point."
 //Need to also have logic, so that very different biomes could not be close? (aka ice near fire)
 //3) for each pixel/tile/block in your world, calculate the distance to the nearest "biome point." This tile will become the biome of its closest biome point.
+[Serializable]
 public struct BiomePoints
 {
     public float x;
