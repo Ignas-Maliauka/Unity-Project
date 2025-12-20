@@ -12,3 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eeb832a010dd2f34b9699757364fcf90, type: 3}
   m_Name: New Biomes
   m_EditorClassIdentifier: 
+  biomes:
+  - name: Forrest
+    heightModification: 1
+    spawningWeight: 1
+  - name: Plain
+    heightModification: 0.8
+    spawningWeight: 1
+  - name: Mountain
+    heightModification: 2
+    spawningWeight: 0.5
