@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using static UnityEngine.UI.Image;
 
 public class DebugConsole : MonoBehaviour
 {
@@ -14,15 +15,19 @@ public class DebugConsole : MonoBehaviour
     private TextMeshProUGUI verticalVelocityText;
     
     private TextMeshProUGUI fpsCounter;
+    private TextMeshProUGUI currentBiomeText;
+
 
     public TMP_InputField commandLine;
     public TextMeshProUGUI commandLogs;
     private GameObject player;
     private PlayerStats playerStats;
+    private TerrainGenerator terrainInfo;
 
     private void Awake()
     {
         player = GameObject.Find("Player");
+        terrainInfo = GameObject.Find("MapGenerator").GetComponent<TerrainGenerator>();
         playerStats = player.GetComponent<PlayerStats>();
         if (instance != null)
         {
@@ -41,6 +46,7 @@ public class DebugConsole : MonoBehaviour
         horizontalVelocityText = transform.GetChild(1).GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>();
         verticalVelocityText = transform.GetChild(1).GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>();
         fpsCounter = transform.GetChild(1).GetChild(2).GetChild(0).GetComponent<TextMeshProUGUI>();
+        currentBiomeText = transform.GetChild(1).GetChild(3).GetChild(0).GetComponent<TextMeshProUGUI>();
     }
     //fps
     private int frames = 0;
@@ -56,8 +62,25 @@ public class DebugConsole : MonoBehaviour
         }
 
         horizontalVelocityText.text = horizontalVelocity.ToString();
+
         frames++;
         //fpsCounter.text = (1.0f / Time.deltaTime).ToString();
+        currentBiomeText.text = nearestBiome(player.transform.position, terrainInfo.biomePoints);
+    }
+    private string nearestBiome(Vector3 player, BiomePoints[] points)
+    {
+        float minDist = float.MaxValue;
+        string biomeName = "";
+        foreach (var point in points)
+        {
+            float distance = Vector2.Distance(new Vector2(player.x, player.z),new Vector2(point.x, point.y));
+            if (distance < minDist)
+            {
+                minDist = distance;
+                biomeName = point.biome.name + " " + point.x + " " + point.y;
+            }
+        }
+        return biomeName;
     }
     private void DisplayFPS()
     {

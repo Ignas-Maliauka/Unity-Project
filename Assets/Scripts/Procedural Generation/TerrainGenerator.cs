@@ -5,11 +5,8 @@ using UnityEngine;
 
 public class TerrainGenerator : MonoBehaviour
 {
-    const float viewerMoveThresholdChunkUpdate = 25f;
-    const float sqrViewerMoveThresholdChunkUpdate = viewerMoveThresholdChunkUpdate * viewerMoveThresholdChunkUpdate;
 
     public int colliderLODIndex;
-    Vector2 viewerPostitionOld;
 
     public MeshSettings meshSettings;
     public HeightMapSettings heightMapSettings;
@@ -23,29 +20,29 @@ public class TerrainGenerator : MonoBehaviour
     public Transform viewer;
     public Material mapMaterial;
 
-    Vector2 viewerPosition;
-    int chunksVisibleInViewDistance;
+    public int biomeAmount;
+    public BiomeSettings biomes;
+    public BiomePoints[] biomePoints;
+
 
     Dictionary<Vector2, TerrainChunk> terrainChunkDictionary = new Dictionary<Vector2, TerrainChunk>();
     private static SpawnPrefabsOnTerrain prefabSpawner;
-    static Vector2[] test;
     public static void checkIfAllGenerated()
     {
         if(TerrainChunk.generatedChunkCount == expectedTerrainAmount)
         {
             Debug.Log("All Terrain chunks are done generating");
             //prefabSpawner.CreateObjects();
-            test = BiomeNoise.generateBiomeNoise(510, 10);
            
         }
     }
     private void OnDrawGizmos()
     {
-        if (test != null)
+        if (biomePoints != null)
         {
-            foreach (Vector2 point in test)
+            foreach (BiomePoints point in biomePoints)
             {
-                Vector3 coords = new Vector3(point.x - (170 + meshSettings.amountOfChunksExcludingMiddle * 340 /2), 150, point.y - (170 + meshSettings.amountOfChunksExcludingMiddle * 340 /2 ));
+                Vector3 coords = new Vector3(point.x, 150, point.y);
                 Gizmos.DrawCube(coords, Vector3.one * 10);
             }
         }
@@ -68,8 +65,11 @@ public class TerrainGenerator : MonoBehaviour
         prefabSpawner = gameObject.GetComponent<SpawnPrefabsOnTerrain>();
 
         float maxViewDistance = detailLevels[detailLevels.Length - 1].visibleDistanceThreshold;
-        chunksVisibleInViewDistance = Mathf.RoundToInt(maxViewDistance / meshSettings.meshWorldSize);
+
+        generateBiomes();
+
         generateTerrain();
+        //generateObjects
         //LoadNavMesh();
     }
     public static void LoadNavMesh(bool loadingByForce = false)
@@ -85,60 +85,14 @@ public class TerrainGenerator : MonoBehaviour
 
         }
     }
-    private void Update()
+    private void generateBiomes()
     {
-        //viewerPosition = new Vector2(viewer.position.x, viewer.position.z);
+        biomePoints = BiomeNoise.generateBiomeNoise(510, biomeAmount, biomes.biomes);
 
-        //if (viewerPosition != viewerPostitionOld)
-        //{
-        //    foreach(TerrainChunk chunk in visibleTerrainChunks)
-        //    {
-        //        chunk.updateCollisionMesh();
-        //    }
-        //}
-        //if ((viewerPostitionOld - viewerPosition).sqrMagnitude > sqrViewerMoveThresholdChunkUpdate){
-        //    viewerPostitionOld = viewerPosition;
-        //    generateTerrain();
-        //}
-        //int currentChunkCoorX = Mathf.RoundToInt(viewerPosition.x / meshSettings.meshWorldSize);
-        //int currentChunkCoorY = Mathf.RoundToInt(viewerPosition.y / meshSettings.meshWorldSize);
     }
     void generateTerrain()
     {
-        //HashSet<Vector2> alreadyUpdatedChunkCoords = new HashSet<Vector2>();
-        //for (int i = visibleTerrainChunks.Count - 1; i >= 0; i--)
-        //{
-        //    alreadyUpdatedChunkCoords.Add(visibleTerrainChunks[i].coord);
-        //    visibleTerrainChunks[i].UpdateTerrainChunk();
-        //}
 
-
-        //int currentChunkCoorX = Mathf.RoundToInt(viewerPosition.x / meshSettings.meshWorldSize);
-        //int currentChunkCoorY = Mathf.RoundToInt(viewerPosition.y / meshSettings.meshWorldSize);
-
-        //for (int yOffset = - chunksVisibleInViewDistance; yOffset <= chunksVisibleInViewDistance; yOffset++)
-        //{
-        //    for (int xOffset = -chunksVisibleInViewDistance; xOffset <= chunksVisibleInViewDistance; xOffset++)
-        //    {
-        //        Vector2 viewedChunkCoord = new Vector2(currentChunkCoorX + xOffset, currentChunkCoorY + yOffset);
-        //        if (!alreadyUpdatedChunkCoords.Contains(viewedChunkCoord))
-        //        {
-
-        //            if (terrainChunkDictionary.ContainsKey(viewedChunkCoord))
-        //            {
-        //                terrainChunkDictionary[viewedChunkCoord].UpdateTerrainChunk();
-        //            }
-        //            else if (viewedChunkCoord.x <= fixedSizeTerrain && viewedChunkCoord.y <= fixedSizeTerrain && viewedChunkCoord.x >= -fixedSizeTerrain && viewedChunkCoord.y >= -fixedSizeTerrain)
-        //            {
-        //                TerrainChunk newChunk = new TerrainChunk(viewedChunkCoord,heightMapSettings, meshSettings, detailLevels, colliderLODIndex, transform, viewer.transform, mapMaterial, spawnPrefabsSettings);
-        //                terrainChunkDictionary.Add(viewedChunkCoord, newChunk);
-        //                newChunk.onVisibilityChanged += onVisibilityChanged;
-        //                newChunk.Load();
-
-        //            }
-        //        }
-        //    }
-        //}
         for (int yOffset = -fixedSizeTerrain; yOffset <= fixedSizeTerrain; yOffset++)
         {
             for (int xOffset = -fixedSizeTerrain; xOffset <= fixedSizeTerrain; xOffset++)
