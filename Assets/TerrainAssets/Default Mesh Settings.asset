@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5f284262b3861246a46b85140169624, type: 3}
   m_Name: Default Mesh Settings
   m_EditorClassIdentifier: 
-  amountOfChunksExcludingMiddle: 1
+  amountOfChunksExcludingMiddle: 0
   meshScale: 1
   chunkSizeIndex: 5

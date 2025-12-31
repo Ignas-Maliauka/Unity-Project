@@ -44,7 +44,7 @@ public class TerrainGenerator : MonoBehaviour
             foreach (BiomePoints point in biomePoints)
             {
                 Vector3 coords = new Vector3(point.x, 150, point.y);
-                Gizmos.DrawCube(coords, Vector3.one * 10);
+                Gizmos.DrawCube(coords, Vector3.one * point.biome.heightModification * 10);
             }
         }
     }
