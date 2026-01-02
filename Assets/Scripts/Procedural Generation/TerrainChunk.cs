@@ -48,6 +48,7 @@ public class TerrainChunk
         Vector2 position = coord * meshSettings.meshWorldSize;
         bounds = new Bounds(position, Vector2.one * meshSettings.meshWorldSize);
 
+     
         // object assigning
         meshObject = new GameObject("Terrain Chunk" + coord);
         meshRenderer = meshObject.AddComponent<MeshRenderer>();

@@ -19,8 +19,8 @@ public static class Noise
 
         for (int i = 0; i < settings.octaves; i++)
         {
-            float offsetX = prng.Next(-100000, 100000) + settings.offset.x + sampleCentre.x;
-            float offsetY = prng.Next(-100000, 100000) - settings.offset.y - sampleCentre.y;
+            float offsetX = prng.Next(-100000, 100000) + settings.offset.x;
+            float offsetY = prng.Next(-100000, 100000) + settings.offset.y;
             octaveOffsets[i] = new Vector2(offsetX, offsetY);
             maxPossibleHeight += amplitude;
             amplitude *= settings.persistance;
@@ -38,19 +38,19 @@ public static class Noise
                 amplitude = 1;
                 frequency = 1;
                 float noiseHeight = 0;
+
+                Vector2 worldPos = new Vector2(x - halfWidth, y - halfHeight) + sampleCentre;
+
                 for (int i = 0; i < settings.octaves; i++)
                 {
-                    float sampleX = (x - halfWidth + octaveOffsets[i].x) / settings.scale * frequency;
-                    float sampleY = (y - halfHeight + octaveOffsets[i].y) / settings.scale * frequency;
-                    //float sampleX = (x - halfWidth) / settings.scale * frequency + octaveOffsets[i].x * frequency;
-                    //float sampleY = (y - halfHeight) / settings.scale * frequency + octaveOffsets[i].y * frequency;
+                    float sampleX = (worldPos.x + octaveOffsets[i].x) / settings.scale * frequency;
+                    float sampleY = (worldPos.y + octaveOffsets[i].y) / settings.scale * frequency;
 
                     float perlinValue = Mathf.PerlinNoise(sampleX, sampleY) * 2 - 1;
                     noiseHeight += perlinValue * amplitude;
                     amplitude *= settings.persistance;
                     frequency *= settings.lacunarity;
                 }
-                //this normalises the noise map, because it later goes to inverseLerp, where between min and max possible number, it gets from 0 to 1
                 if (noiseHeight > maxLocalNoiseHeight)
                 {
                     maxLocalNoiseHeight = noiseHeight;

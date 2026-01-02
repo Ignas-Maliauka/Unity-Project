@@ -70,7 +70,7 @@ public class TerrainGenerator : MonoBehaviour
         generateBiomes();
 
         generateTerrain();
-        //generateObjects
+        //generateObjects()
         //LoadNavMesh();
     }
     public static void LoadNavMesh(bool loadingByForce = false)
@@ -88,7 +88,7 @@ public class TerrainGenerator : MonoBehaviour
     }
     private void generateBiomes()
     {
-        biomePoints = BiomeNoise.generateBiomeNoise(510, biomeAmount, biomes.biomes);
+        biomePoints = BiomeNoise.generateBiomeNoise(170 + fixedSizeTerrain * 340, biomeAmount, biomes.biomes);
 
     }
     void generateTerrain()
