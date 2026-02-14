@@ -33,7 +33,7 @@ public class TerrainGenerator : MonoBehaviour
         if(TerrainChunk.generatedChunkCount == expectedTerrainAmount)
         {
             Debug.Log("All Terrain chunks are done generating");
-            //prefabSpawner.CreateObjects();
+            prefabSpawner.CreateObjects();
            
         }
     }
@@ -76,15 +76,15 @@ public class TerrainGenerator : MonoBehaviour
     public static void LoadNavMesh(bool loadingByForce = false)
     {
 
-        if (TerrainChunk.chunksLoaded == 9 || loadingByForce)//change this when size changes
-        {
-            Debug.Log("navMeshLoaded");
-            //navmesh configuration
-            surface = GameObject.Find("NavMeshLoader").GetComponent<NavMeshSurface>();
-            surface.BuildNavMesh();
-            TerrainChunk.chunksLoaded = 0;
+        //if (TerrainChunk.chunksLoaded == 9 || loadingByForce)//change this when size changes
+        //{
+        //    Debug.Log("navMeshLoaded");
+        //    //navmesh configuration
+        //    surface = GameObject.Find("NavMeshLoader").GetComponent<NavMeshSurface>();
+        //    surface.BuildNavMesh();
+        //    TerrainChunk.chunksLoaded = 0;
 
-        }
+        //}
     }
     private void generateBiomes()
     {

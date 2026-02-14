@@ -6,7 +6,6 @@ public class TerrainChunk
 {
     public static int chunksLoaded = 0;
     const float colliderGenerationDistanceThreshold = 5000;
-    public event System.Action<TerrainChunk, bool> onVisibilityChanged;
     public Vector2 coord;
     public static int generatedChunkCount = 0;
 
@@ -167,15 +166,7 @@ public class TerrainChunk
 
     //}
 
-    //if (wasVisible != visible)
-    //{
 
-    //    SetVisible(visible);
-    //    if (onVisibilityChanged != null)
-    //    {
-    //        onVisibilityChanged(this, visible);
-    //    }
-    //}
 }
 
 
