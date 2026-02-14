@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -23,7 +24,7 @@ public class UIManager : MonoBehaviour
     public GameObject crafting;
     public GameObject storage;
     
-
+    public CinemachineCamera cinemachine;
     //rare calls
     public void gameOverCall()
     {
@@ -194,9 +195,12 @@ public class UIManager : MonoBehaviour
     private void CursorLock()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        cinemachine.GetComponent<CinemachineInputAxisController>().enabled = true;
+
     }
     private void CursorUnlock()
     {
         Cursor.lockState = CursorLockMode.None;
+        cinemachine.GetComponent<CinemachineInputAxisController>().enabled = false;
     }
 }

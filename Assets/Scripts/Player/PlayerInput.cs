@@ -16,6 +16,7 @@ public class PlayerInput : MonoBehaviour
     private bool movementLocked = false;
     public void toggleMovementLock(bool state)
     {
+        //fix double bools
         movementLocked = state;
         controller.movementLocked = state;
     }
